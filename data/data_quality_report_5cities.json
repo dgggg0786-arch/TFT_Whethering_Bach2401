@@ -1,0 +1,610 @@
+{
+  "source": "Open-Meteo (Air Quality API/CAMS + Historical Weather API/ERA5 + Previous Runs API)",
+  "decision": "Người dùng chốt 2026-12-24: lấy dữ liệu từ 2024-01-01 đến tháng 12/2026 muộn nhất mà cả 19 trường chính + fc_* previous_day3 đều đầy đủ cho 5 thành phố (gần đủ 4 năm); validation/test giữ nguyên mốc 2025-07-01 / 2026-01-01, đánh giá so sánh trên khoảng test cũ đến 2026-12-09, phần mới nhất dùng cho forecast app.",
+  "requested_range": [
+    "2024-01-01",
+    "2026-12-24"
+  ],
+  "timezone": "Asia/Ho_Chi_Minh",
+  "forecast_variables": {
+    "api": "https://previous-runs-api.open-meteo.com/v1/forecast",
+    "suffix": "_previous_day3",
+    "meaning": "Dự báo phát hành 72 giờ trước giờ đích; tại mọi gốc dự báo, fc_* của toàn bộ decoder 72h đều đã biết trước -> known-future, không leakage.",
+    "columns": [
+      "fc_temperature_2m",
+      "fc_relative_humidity_2m",
+      "fc_dew_point_2m",
+      "fc_surface_pressure",
+      "fc_cloud_cover",
+      "fc_wind_speed_10m",
+      "fc_wind_gusts_10m",
+      "fc_precipitation",
+      "fc_shortwave_radiation",
+      "fc_wind_dir_sin",
+      "fc_wind_dir_cos"
+    ]
+  },
+  "cities": {
+    "CanTho": {
+      "coordinates": [
+        10.0452,
+        105.7469
+      ],
+      "rows": 26136,
+      "first_timestamp": "2024-01-01 00:00:00",
+      "last_timestamp": "2026-12-24 23:00:00",
+      "duplicate_timestamps": 0,
+      "missing_pct_before_fill_core": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0
+      },
+      "missing_pct_before_fill_fc": {
+        "fc_temperature_2m": 1.9092,
+        "fc_relative_humidity_2m": 1.9092,
+        "fc_dew_point_2m": 1.9092,
+        "fc_surface_pressure": 1.9092,
+        "fc_cloud_cover": 1.9092,
+        "fc_wind_speed_10m": 1.9092,
+        "fc_wind_gusts_10m": 1.9092,
+        "fc_precipitation": 1.9092,
+        "fc_shortwave_radiation": 1.9092,
+        "fc_wind_dir_sin": 1.9092,
+        "fc_wind_dir_cos": 1.9092
+      },
+      "fc_first_complete_timestamp": "2024-01-21 19:00:00",
+      "final_rows": 25636,
+      "final_range": [
+        "2024-01-21 20:00:00",
+        "2026-12-24 23:00:00"
+      ],
+      "missing_pct_final_core_fc": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0,
+        "fc_temperature_2m": 0.0,
+        "fc_relative_humidity_2m": 0.0,
+        "fc_dew_point_2m": 0.0,
+        "fc_surface_pressure": 0.0,
+        "fc_cloud_cover": 0.0,
+        "fc_wind_speed_10m": 0.0,
+        "fc_wind_gusts_10m": 0.0,
+        "fc_precipitation": 0.0,
+        "fc_shortwave_radiation": 0.0,
+        "fc_wind_dir_sin": 0.0,
+        "fc_wind_dir_cos": 0.0
+      },
+      "target_stats": {
+        "pm2_5": {
+          "mean": 25.44,
+          "median": 19.2,
+          "p95": 64.3,
+          "max": 258.0
+        },
+        "pm10": {
+          "mean": 29.06,
+          "median": 23.6,
+          "p95": 66.4,
+          "max": 262.6
+        },
+        "ozone": {
+          "mean": 61.94,
+          "median": 54.0,
+          "p95": 135.0,
+          "max": 242.0
+        }
+      },
+      "vn_aqi_level_pct": {
+        "Tốt": 64.26,
+        "Trung bình": 26.69,
+        "Kém": 6.59,
+        "Xấu": 2.22,
+        "Rất xấu": 0.25
+      },
+      "dominant_pollutant_pct": {
+        "pm2_5": 83.68,
+        "ozone": 16.31,
+        "pm10": 0.01
+      }
+    },
+    "DaNang": {
+      "coordinates": [
+        16.0544,
+        108.2022
+      ],
+      "rows": 26136,
+      "first_timestamp": "2024-01-01 00:00:00",
+      "last_timestamp": "2026-12-24 23:00:00",
+      "duplicate_timestamps": 0,
+      "missing_pct_before_fill_core": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0
+      },
+      "missing_pct_before_fill_fc": {
+        "fc_temperature_2m": 1.9092,
+        "fc_relative_humidity_2m": 1.9092,
+        "fc_dew_point_2m": 1.9092,
+        "fc_surface_pressure": 1.9092,
+        "fc_cloud_cover": 1.9092,
+        "fc_wind_speed_10m": 1.9092,
+        "fc_wind_gusts_10m": 1.9092,
+        "fc_precipitation": 1.9092,
+        "fc_shortwave_radiation": 1.9092,
+        "fc_wind_dir_sin": 1.9092,
+        "fc_wind_dir_cos": 1.9092
+      },
+      "fc_first_complete_timestamp": "2024-01-21 19:00:00",
+      "final_rows": 25636,
+      "final_range": [
+        "2024-01-21 20:00:00",
+        "2026-12-24 23:00:00"
+      ],
+      "missing_pct_final_core_fc": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0,
+        "fc_temperature_2m": 0.0,
+        "fc_relative_humidity_2m": 0.0,
+        "fc_dew_point_2m": 0.0,
+        "fc_surface_pressure": 0.0,
+        "fc_cloud_cover": 0.0,
+        "fc_wind_speed_10m": 0.0,
+        "fc_wind_gusts_10m": 0.0,
+        "fc_precipitation": 0.0,
+        "fc_shortwave_radiation": 0.0,
+        "fc_wind_dir_sin": 0.0,
+        "fc_wind_dir_cos": 0.0
+      },
+      "target_stats": {
+        "pm2_5": {
+          "mean": 18.34,
+          "median": 16.3,
+          "p95": 36.1,
+          "max": 146.2
+        },
+        "pm10": {
+          "mean": 24.03,
+          "median": 21.7,
+          "p95": 47.1,
+          "max": 146.7
+        },
+        "ozone": {
+          "mean": 111.79,
+          "median": 101.0,
+          "p95": 227.0,
+          "max": 418.0
+        }
+      },
+      "vn_aqi_level_pct": {
+        "Tốt": 73.78,
+        "Trung bình": 17.9,
+        "Kém": 7.42,
+        "Xấu": 0.89,
+        "Rất xấu": 0.02
+      },
+      "dominant_pollutant_pct": {
+        "ozone": 55.25,
+        "pm2_5": 44.66,
+        "pm10": 0.09
+      }
+    },
+    "HaNoi": {
+      "coordinates": [
+        21.0285,
+        105.8542
+      ],
+      "rows": 26136,
+      "first_timestamp": "2024-01-01 00:00:00",
+      "last_timestamp": "2026-12-24 23:00:00",
+      "duplicate_timestamps": 0,
+      "missing_pct_before_fill_core": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0
+      },
+      "missing_pct_before_fill_fc": {
+        "fc_temperature_2m": 1.9092,
+        "fc_relative_humidity_2m": 1.9092,
+        "fc_dew_point_2m": 1.9092,
+        "fc_surface_pressure": 1.9092,
+        "fc_cloud_cover": 1.9092,
+        "fc_wind_speed_10m": 1.9092,
+        "fc_wind_gusts_10m": 1.9092,
+        "fc_precipitation": 1.9092,
+        "fc_shortwave_radiation": 1.9092,
+        "fc_wind_dir_sin": 1.9092,
+        "fc_wind_dir_cos": 1.9092
+      },
+      "fc_first_complete_timestamp": "2024-01-21 19:00:00",
+      "final_rows": 25636,
+      "final_range": [
+        "2024-01-21 20:00:00",
+        "2026-12-24 23:00:00"
+      ],
+      "missing_pct_final_core_fc": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0,
+        "fc_temperature_2m": 0.0,
+        "fc_relative_humidity_2m": 0.0,
+        "fc_dew_point_2m": 0.0,
+        "fc_surface_pressure": 0.0,
+        "fc_cloud_cover": 0.0,
+        "fc_wind_speed_10m": 0.0,
+        "fc_wind_gusts_10m": 0.0,
+        "fc_precipitation": 0.0,
+        "fc_shortwave_radiation": 0.0,
+        "fc_wind_dir_sin": 0.0,
+        "fc_wind_dir_cos": 0.0
+      },
+      "target_stats": {
+        "pm2_5": {
+          "mean": 46.31,
+          "median": 38.6,
+          "p95": 106.4,
+          "max": 232.8
+        },
+        "pm10": {
+          "mean": 52.31,
+          "median": 44.1,
+          "p95": 117.3,
+          "max": 250.5
+        },
+        "ozone": {
+          "mean": 77.96,
+          "median": 61.0,
+          "p95": 198.0,
+          "max": 391.0
+        }
+      },
+      "vn_aqi_level_pct": {
+        "Trung bình": 44.12,
+        "Kém": 24.15,
+        "Tốt": 20.4,
+        "Xấu": 10.75,
+        "Rất xấu": 0.58
+      },
+      "dominant_pollutant_pct": {
+        "pm2_5": 90.87,
+        "ozone": 9.13
+      }
+    },
+    "HaiPhong": {
+      "coordinates": [
+        20.8449,
+        106.6881
+      ],
+      "rows": 26136,
+      "first_timestamp": "2024-01-01 00:00:00",
+      "last_timestamp": "2026-12-24 23:00:00",
+      "duplicate_timestamps": 0,
+      "missing_pct_before_fill_core": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0
+      },
+      "missing_pct_before_fill_fc": {
+        "fc_temperature_2m": 1.9092,
+        "fc_relative_humidity_2m": 1.9092,
+        "fc_dew_point_2m": 1.9092,
+        "fc_surface_pressure": 1.9092,
+        "fc_cloud_cover": 1.9092,
+        "fc_wind_speed_10m": 1.9092,
+        "fc_wind_gusts_10m": 1.9092,
+        "fc_precipitation": 1.9092,
+        "fc_shortwave_radiation": 1.9092,
+        "fc_wind_dir_sin": 1.9092,
+        "fc_wind_dir_cos": 1.9092
+      },
+      "fc_first_complete_timestamp": "2024-01-21 19:00:00",
+      "final_rows": 25636,
+      "final_range": [
+        "2024-01-21 20:00:00",
+        "2026-12-24 23:00:00"
+      ],
+      "missing_pct_final_core_fc": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0,
+        "fc_temperature_2m": 0.0,
+        "fc_relative_humidity_2m": 0.0,
+        "fc_dew_point_2m": 0.0,
+        "fc_surface_pressure": 0.0,
+        "fc_cloud_cover": 0.0,
+        "fc_wind_speed_10m": 0.0,
+        "fc_wind_gusts_10m": 0.0,
+        "fc_precipitation": 0.0,
+        "fc_shortwave_radiation": 0.0,
+        "fc_wind_dir_sin": 0.0,
+        "fc_wind_dir_cos": 0.0
+      },
+      "target_stats": {
+        "pm2_5": {
+          "mean": 27.99,
+          "median": 22.6,
+          "p95": 65.2,
+          "max": 225.4
+        },
+        "pm10": {
+          "mean": 32.9,
+          "median": 27.1,
+          "p95": 72.95,
+          "max": 225.4
+        },
+        "ozone": {
+          "mean": 82.38,
+          "median": 75.0,
+          "p95": 159.0,
+          "max": 326.0
+        }
+      },
+      "vn_aqi_level_pct": {
+        "Tốt": 55.39,
+        "Trung bình": 33.63,
+        "Kém": 9.05,
+        "Xấu": 1.81,
+        "Rất xấu": 0.12
+      },
+      "dominant_pollutant_pct": {
+        "pm2_5": 83.64,
+        "ozone": 16.31,
+        "sulphur_dioxide": 0.05,
+        "pm10": 0.0
+      }
+    },
+    "HoChiMinh": {
+      "coordinates": [
+        10.8231,
+        106.6297
+      ],
+      "rows": 26136,
+      "first_timestamp": "2024-01-01 00:00:00",
+      "last_timestamp": "2026-12-24 23:00:00",
+      "duplicate_timestamps": 0,
+      "missing_pct_before_fill_core": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0
+      },
+      "missing_pct_before_fill_fc": {
+        "fc_temperature_2m": 1.9092,
+        "fc_relative_humidity_2m": 1.9092,
+        "fc_dew_point_2m": 1.9092,
+        "fc_surface_pressure": 1.9092,
+        "fc_cloud_cover": 1.9092,
+        "fc_wind_speed_10m": 1.9092,
+        "fc_wind_gusts_10m": 1.9092,
+        "fc_precipitation": 1.9092,
+        "fc_shortwave_radiation": 1.9092,
+        "fc_wind_dir_sin": 1.9092,
+        "fc_wind_dir_cos": 1.9092
+      },
+      "fc_first_complete_timestamp": "2024-01-21 19:00:00",
+      "final_rows": 25636,
+      "final_range": [
+        "2024-01-21 20:00:00",
+        "2026-12-24 23:00:00"
+      ],
+      "missing_pct_final_core_fc": {
+        "pm2_5": 0.0,
+        "pm10": 0.0,
+        "ozone": 0.0,
+        "nitrogen_dioxide": 0.0,
+        "sulphur_dioxide": 0.0,
+        "carbon_monoxide": 0.0,
+        "dust": 0.0,
+        "aerosol_optical_depth": 0.0,
+        "uv_index": 0.0,
+        "temperature_2m": 0.0,
+        "relative_humidity_2m": 0.0,
+        "dew_point_2m": 0.0,
+        "surface_pressure": 0.0,
+        "cloud_cover": 0.0,
+        "wind_speed_10m": 0.0,
+        "wind_direction_10m": 0.0,
+        "wind_gusts_10m": 0.0,
+        "precipitation": 0.0,
+        "shortwave_radiation": 0.0,
+        "fc_temperature_2m": 0.0,
+        "fc_relative_humidity_2m": 0.0,
+        "fc_dew_point_2m": 0.0,
+        "fc_surface_pressure": 0.0,
+        "fc_cloud_cover": 0.0,
+        "fc_wind_speed_10m": 0.0,
+        "fc_wind_gusts_10m": 0.0,
+        "fc_precipitation": 0.0,
+        "fc_shortwave_radiation": 0.0,
+        "fc_wind_dir_sin": 0.0,
+        "fc_wind_dir_cos": 0.0
+      },
+      "target_stats": {
+        "pm2_5": {
+          "mean": 27.32,
+          "median": 23.7,
+          "p95": 56.9,
+          "max": 154.1
+        },
+        "pm10": {
+          "mean": 31.81,
+          "median": 28.1,
+          "p95": 62.2,
+          "max": 158.3
+        },
+        "ozone": {
+          "mean": 56.85,
+          "median": 46.0,
+          "p95": 142.0,
+          "max": 241.0
+        }
+      },
+      "vn_aqi_level_pct": {
+        "Tốt": 53.64,
+        "Trung bình": 38.84,
+        "Kém": 6.67,
+        "Xấu": 0.85
+      },
+      "dominant_pollutant_pct": {
+        "pm2_5": 89.94,
+        "ozone": 10.03,
+        "nitrogen_dioxide": 0.02
+      }
+    }
+  },
+  "common_complete_range": [
+    "2024-01-21 19:00:00",
+    "2026-12-24 23:00:00"
+  ],
+  "note_common_start": "Yêu cầu lấy từ 2024-01-01; archive previous runs thiếu những giờ đầu tháng 1/2024 nên khoảng chung hiệu dụng bắt đầu tại mốc đầu tiên mọi thành phố đều đủ fc_* (xem fc_first_complete_timestamp từng thành phố).",
+  "interpolated_cells": {
+    "CanTho": {},
+    "DaNang": {},
+    "HaNoi": {},
+    "HaiPhong": {},
+    "HoChiMinh": {}
+  }
+}

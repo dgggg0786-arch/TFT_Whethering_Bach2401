@@ -1,0 +1,8 @@
+pandas>=2.0
+numpy>=1.26
+torch>=2.2
+lightning>=2.2
+pytorch-forecasting>=1.1
+optuna>=3.5
+statsmodels>=0.14   # ARIMA baseline
+matplotlib>=3.8

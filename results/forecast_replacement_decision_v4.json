@@ -1,0 +1,27 @@
+{
+  "tft_v1_validation_mae_mean_main_cities": 17.7,
+  "v4_validation_mae_mean_main_cities": {
+    "tft_v4": 15.777047194444444,
+    "lstm_v4": 15.610815324953242
+  },
+  "best_v4_model": "lstm_v4",
+  "beats_v1_on_validation": true,
+  "forecast_replaced": false,
+  "data": {
+    "data_start": "2024-01-21 20:00:00",
+    "data_end": "2026-12-24 23:00:00",
+    "rows_per_city": 25636,
+    "cities": [
+      "HaNoi",
+      "HoChiMinh",
+      "DaNang",
+      "HaiPhong",
+      "CanTho"
+    ],
+    "decision": "Dữ liệu từ 2024-01-01 theo quyết định người dùng; khoảng chung hiệu dụng bắt đầu khi fc_* (previous_day3) đầy đủ mọi thành phố.",
+    "train_end_pos": 12627,
+    "val_end_pos": 17043,
+    "known_future": "calendar + fc_* previous_day3 (phát hành 72h trước giờ đích)"
+  },
+  "note": "Không tự ý thay file forecast app. Nếu TFT v4 thắng validation Hà Nội+TP.HCM so với mốc v1 17,700 thì dùng forecast_next_72h_v4.json (5 thành phố, fc previous_day3) sau khi kiểm chứng; nếu LSTM v4 thắng cần sinh forecast app từ LSTM v4."
+}

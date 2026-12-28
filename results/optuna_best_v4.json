@@ -1,0 +1,14 @@
+{
+  "best_params": {
+    "hidden_size": 16,
+    "attention_head_size": 2,
+    "hidden_continuous_size": 32,
+    "dropout": 0.26401749605425895,
+    "learning_rate": 0.001829351732859454,
+    "weight_decay": 6.290644294586145e-06,
+    "lstm_layers": 1
+  },
+  "best_val_loss": 25.556724548339844,
+  "n_trials": 8,
+  "trial_config": "max 8 epochs, early stopping patience 3, 200 train batches x64, full validation (5 cities), known-future calendar + fc_* previous_day3"
+}

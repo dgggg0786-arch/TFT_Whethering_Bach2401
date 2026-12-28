@@ -1,0 +1,8 @@
+# Dependency tối thiểu cho inference theo giờ (không train, không Optuna).
+# pytorch-forecasting 1.8 khớp checkpoint TFT v4 train trên Colab;
+# bản 1.2 cũ không đọc được checkpoint này.
+# torch CPU cài riêng trong workflow từ index CPU của PyTorch.
+pytorch-forecasting==1.8.0
+lightning==2.6.6
+pandas>=2.0,<3
+numpy>=1.26,<3

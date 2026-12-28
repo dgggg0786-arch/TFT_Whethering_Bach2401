@@ -1,0 +1,11 @@
+variable,importance,importance_share_pct
+pm10_center,1807.6525,25.313717
+ozone_scale,1247.5537,17.470295
+city,1210.3398,16.949165
+ozone_center,1150.0518,16.104912
+pm10_scale,379.31775,5.3118296
+pm2_5_scale,323.92865,4.5361805
+pm2_5_center,301.93616,4.2282057
+longitude,265.86423,3.723067
+latitude,252.47783,3.535609
+encoder_length,201.87779,2.827024

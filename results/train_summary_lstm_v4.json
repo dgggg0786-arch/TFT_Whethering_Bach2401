@@ -1,0 +1,113 @@
+{
+  "model": "lstm_v4",
+  "config": {
+    "hidden": 128,
+    "layers": 2,
+    "dropout": 0.15,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "max_epochs": 30,
+    "patience": 5,
+    "train_stride": 6,
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "cities": [
+      "HaNoi",
+      "HoChiMinh",
+      "DaNang",
+      "HaiPhong",
+      "CanTho"
+    ],
+    "loss": "L1(log1p standardized) + mean(|pred-a|/(a+10)) thang gốc",
+    "note": "encoder 168h + fc_* previous_day3 của 72h tương lai theo từng mốc, 3-seed ensemble, early stopping validation"
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "best_epoch": 2,
+      "best_val_loss": 0.8214169209174689,
+      "epochs_run": 8,
+      "checkpoint": "/content/tft-air-quality/results/checkpoint_lstm_v4_seed42.pt"
+    },
+    {
+      "seed": 123,
+      "best_epoch": 1,
+      "best_val_loss": 0.8320170877388169,
+      "epochs_run": 7,
+      "checkpoint": "/content/tft-air-quality/results/checkpoint_lstm_v4_seed123.pt"
+    },
+    {
+      "seed": 2026,
+      "best_epoch": 3,
+      "best_val_loss": 0.8083747183420381,
+      "epochs_run": 9,
+      "checkpoint": "/content/tft-air-quality/results/checkpoint_lstm_v4_seed2026.pt"
+    }
+  ],
+  "train_seconds": 40.423933267593384,
+  "data": {
+    "data_start": "2024-01-21 20:00:00",
+    "data_end": "2026-12-24 23:00:00",
+    "rows_per_city": 25636,
+    "cities": [
+      "HaNoi",
+      "HoChiMinh",
+      "DaNang",
+      "HaiPhong",
+      "CanTho"
+    ],
+    "decision": "Dữ liệu từ 2024-01-01 theo quyết định người dùng; khoảng chung hiệu dụng bắt đầu khi fc_* (previous_day3) đầy đủ mọi thành phố.",
+    "train_end_pos": 12627,
+    "val_end_pos": 17043,
+    "known_future": "calendar + fc_* previous_day3 (phát hành 72h trước giờ đích)"
+  },
+  "validation_mae_main_cities": 15.610815324953242,
+  "validation_mae_all_cities": 13.771867963934477,
+  "train_windows": 10325,
+  "val_windows_earlystop": 905,
+  "features": [
+    "pm2_5",
+    "pm10",
+    "ozone",
+    "nitrogen_dioxide",
+    "sulphur_dioxide",
+    "carbon_monoxide",
+    "dust",
+    "aerosol_optical_depth",
+    "uv_index",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "dew_point_2m",
+    "surface_pressure",
+    "cloud_cover",
+    "wind_speed_10m",
+    "wind_dir_sin",
+    "wind_dir_cos",
+    "wind_gusts_10m",
+    "precipitation",
+    "shortwave_radiation",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "is_weekend",
+    "city_onehot_5"
+  ],
+  "fc_features": [
+    "fc_temperature_2m",
+    "fc_relative_humidity_2m",
+    "fc_dew_point_2m",
+    "fc_surface_pressure",
+    "fc_cloud_cover",
+    "fc_wind_speed_10m",
+    "fc_wind_dir_sin",
+    "fc_wind_dir_cos",
+    "fc_wind_gusts_10m",
+    "fc_precipitation",
+    "fc_shortwave_radiation"
+  ]
+}

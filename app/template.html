@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Không khí hôm nay — 5 thành phố lớn</title>
+<style>
+  :root{--bg:#0b1220;--panel:#131e33;--card:#1a2947;--card2:#22345c;--text:#f1f5f9;--muted:#9fb0c9;--accent:#38bdf8;--line:#2b3f66;--radius:16px}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  .layout{display:flex;min-height:100vh}
+  /* ---------- Sidebar ---------- */
+  aside{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+  .brand svg{flex:0 0 38px}
+  .brand h1{font-size:17px;margin:0;line-height:1.25}
+  .brand-sub{color:var(--muted);font-size:12px;margin:2px 0 16px}
+  .nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--text);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;font-size:14px}
+  .nav-btn:hover{background:var(--card)}
+  .nav-btn.active{background:var(--card2);border-color:var(--accent)}
+  .nav-btn svg{flex:0 0 20px}
+  /* ---------- Topbar ---------- */
+  .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:14px}
+  .city-tabs{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+  .city-tab{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 13px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
+  .city-tab:hover{border-color:var(--accent)}
+  .city-tab.active{background:var(--card2);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+  .city-tab .dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px}
+  .city-tab .aqi{font-weight:800}
+  .city-tab svg{flex:0 0 34px;border-radius:7px}
+  .about-btn{display:inline-flex;align-items:center;gap:8px;margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
+  .about-btn:hover,.about-btn.active{border-color:var(--accent);background:var(--card2)}
+  .about-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .about-note{border-left:4px solid var(--accent);background:var(--card2);border-radius:0 12px 12px 0;padding:12px 14px;line-height:1.6}
+  .diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+  .diagram-box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+  .diagram-box h4{margin:0 0 6px;font-size:15px}.diagram-box p{margin:8px 0 0}
+  .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .flow-step{flex:1 1 118px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px;min-height:92px}
+  .flow-step b{display:block;color:#fff;margin-bottom:5px}.flow-step span{color:var(--muted);font-size:12px;line-height:1.45}
+  .flow-arrow{align-self:center;color:var(--accent);font-size:22px;font-weight:800}
+  .split-bar{display:flex;overflow:hidden;border-radius:10px;margin:12px 0 6px;color:#082f49;font-size:12px;font-weight:700}
+  .split-bar div{padding:9px 8px;text-align:center}.split-train{flex:2.15;background:#38bdf8}.split-val{flex:1;background:#facc15}.split-test{flex:1.65;background:#4ade80}
+  .chart-caption{color:var(--muted);font-size:13px;line-height:1.55;margin:8px 0 0}
+  .chart-conclusion{border-left:4px solid #4ade80;background:rgba(74,222,128,.09);padding:9px 12px;border-radius:0 10px 10px 0;margin-top:10px;line-height:1.55;font-size:13px}
+  .compare-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}
+  .compare-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .table-wrap{overflow-x:auto}
+  .scene{border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);background:#123}
+  .scene svg{display:block;width:100%;height:auto}
+  .scene-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(8,15,30,.92);padding:10px 14px;font-size:13px;line-height:1.45}
+  .scene-caption b{font-size:14px}.scene-caption span{color:var(--muted)}
+  .mini-scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .mini-scene{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card2);cursor:pointer;padding:0;color:var(--text);font:inherit;text-align:left}
+  .mini-scene svg{display:block;width:100%;height:auto}.mini-scene div{padding:9px 11px;font-size:13px}
+  /* ---------- Nội dung ---------- */
+  main{flex:1;min-width:0;padding:22px 22px 60px;max-width:1060px}
+  .page{display:none;animation:fade .18s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+  .page-head h2{font-size:24px;margin:0 0 4px}
+  .page-head p{color:var(--muted);margin:0 0 16px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+  .card h3{font-size:16px;margin:0 0 10px}
+  .muted{color:var(--muted);font-size:13px;line-height:1.55}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  button.chip,select,input{font:inherit;border-radius:999px;border:1px solid #475569;background:var(--card2);color:var(--text);padding:8px 14px;cursor:pointer}
+  button.chip.active{background:var(--accent);color:#082f49;border-color:var(--accent);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .stat{background:var(--card2);border-radius:12px;padding:12px}
+  .stat b{font-size:20px;display:block;margin-top:2px}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:13px;color:#111827}
+  .warn{border:1px solid #f59e0b;background:#3a2403;color:#fde68a;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;margin-bottom:14px}
+  ul{margin:6px 0;padding-left:18px;line-height:1.6}
+  svg.chart{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  /* thang AQI */
+  .scale{display:flex;border-radius:10px;overflow:hidden;margin:12px 0 4px}
+  .scale div{flex:1;text-align:center;font-size:11px;font-weight:600;color:#111827;padding:6px 2px}
+  .scale-marker{position:relative;height:18px}
+  .scale-marker span{position:absolute;transform:translateX(-50%);font-size:14px}
+  /* timeline / heatmap */
+  .strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:6px 0}
+  .strip div{height:22px;border-radius:4px}
+  .strip-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+  .heat{display:grid;grid-template-columns:64px repeat(24,1fr);gap:2px;align-items:center;margin-top:8px}
+  .heat .cell{height:20px;border-radius:4px}
+  .heat .cell.best{outline:2px solid #fff;outline-offset:-2px}
+  .heat .dlabel{color:var(--muted);font-size:12px}
+  /* thẻ mức AQI */
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .level-card{border-radius:12px;padding:12px;color:#111827;opacity:.45}
+  .level-card.on{opacity:1;outline:3px solid #fff}
+  .level-card b{display:block;font-size:15px}
+  .level-card span{font-size:12px;line-height:1.45;display:block;margin-top:4px}
+  /* yếu tố thời tiết */
+  .factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .factor{background:var(--card2);border-radius:12px;padding:14px}
+  .factor svg{display:block;margin-bottom:8px}
+  .factor b{display:block;margin-bottom:4px}
+  .factor p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+  /* chat */
+  .chatlog{display:grid;gap:8px;max-height:340px;overflow:auto;margin:10px 0}
+  .msg{padding:10px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:14px;line-height:1.55}
+  .msg.user{background:var(--accent);color:#082f49;justify-self:end}
+  .msg.bot{background:var(--card2);justify-self:start}
+  .chatrow{display:flex;gap:8px}.chatrow input{flex:1;border-radius:12px;cursor:text}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  tr.clickable{cursor:pointer} tr.clickable:hover td{background:var(--card2)}
+  footer{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
+  #menuBtn{display:none}
+  @media (max-width:820px){
+    aside{position:fixed;z-index:30;left:0;top:0;transform:translateX(-100%);transition:transform .2s;width:264px;flex-basis:264px}
+    aside.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.6)}
+    main{padding:14px 14px 50px}
+    .topbar{padding-left:112px;min-height:58px}
+    .city-tabs{flex-basis:100%;order:2;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+    .about-btn{order:1}
+    .city-tab{padding:8px 11px;font-size:13px}
+    #menuBtn{display:flex;position:fixed;z-index:31;top:12px;left:12px;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font:inherit;cursor:pointer}
+    .heat{grid-template-columns:44px repeat(24,1fr)}
+  }
+</style>
+</head>
+<body>
+<button id="menuBtn" onclick="toggleSidebar()" aria-label="Mở menu">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  Menu
+</button>
+<div class="layout">
+<aside id="sidebar">
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M12 28c5-7 9 3 14-4 3-4 7-3 10 1" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="15" r="4" fill="#facc15"/></svg>
+    <h1>Không khí hôm nay</h1>
+  </div>
+  <div class="brand-sub">Xem trời sạch hay bụi trong 3 ngày tới ở 5 thành phố lớn</div>
+
+  <nav id="navList" aria-label="Menu"></nav>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div class="city-tabs" id="cityTabs" role="tablist" aria-label="Chọn thành phố, số đi kèm là chỉ số chất lượng không khí"></div>
+    <button class="about-btn" id="aboutBtn" onclick="setPage('about')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>
+      Về ứng dụng
+    </button>
+  </header>
+  <div id="modelBanner"></div>
+
+  <!-- Tổng quan -->
+  <section class="page" id="page-overview">
+    <div class="page-head"><h2 id="ovTitle">Hôm nay thế nào?</h2><p>Nhìn nhanh bầu trời, mức sạch bẩn và thứ đang làm không khí xấu đi.</p></div>
+    <div class="scene" id="overviewScene"></div>
+    <div class="card"><div id="overview"></div></div>
+    <div class="card"><h3>Thang sạch — bẩn</h3><div id="aqiScale"></div>
+      <p class="muted">Số chỉ số chất lượng không khí càng cao, trời càng bẩn. Mũi tên đang chỉ mức của thành phố bạn chọn.</p></div>
+    <div class="card"><h3>Ba thứ đang có trong không khí</h3><div id="pollutantBars"></div>
+      <p class="muted">Bụi mịn PM2.5 nhỏ tới mức dễ đi sâu vào phổi. Bụi PM10 lớn hơn một chút. Khí ozone thường tăng khi trời nắng. Thứ nào cao nhất sẽ quyết định mức sạch bẩn chung.</p></div>
+  </section>
+
+  <!-- Dự báo -->
+  <section class="page" id="page-forecast">
+    <div class="page-head"><h2>Dự báo 3 ngày tới</h2><p>Đường xanh là mức dễ gặp nhất. Vùng mờ là khoảng có thể dao động — nhìn càng xa càng khó đoán chắc.</p></div>
+    <div class="scene" id="forecastScene"></div>
+    <div class="card">
+      <div class="row">
+        <button class="chip hbtn" data-h="24" onclick="setHorizon(24)">1 ngày</button>
+        <button class="chip hbtn" data-h="48" onclick="setHorizon(48)">2 ngày</button>
+        <button class="chip hbtn active" data-h="72" onclick="setHorizon(72)">3 ngày</button>
+      </div>
+      <div id="forecastChart"></div>
+      <div class="legend">
+        <span><i style="background:#00e400"></i>Tốt</span><span><i style="background:#ffff00"></i>Trung bình</span>
+        <span><i style="background:#ff7e00"></i>Kém</span><span><i style="background:#ff0000"></i>Xấu</span>
+        <span><i style="background:#38bdf8;opacity:.35"></i>Khoảng có thể dao động</span>
+      </div>
+      <p id="forecastSummary" class="muted"></p>
+    </div>
+    <div class="card"><h3>Màu trời theo từng giờ</h3><div id="forecastStrip"></div>
+      <p class="muted">Mỗi ô là một giờ. Xanh là trong lành, vàng là tạm ổn, cam và đỏ là nên cẩn thận hơn khi ra ngoài.</p></div>
+  </section>
+
+  <!-- Cảnh báo -->
+  <section class="page" id="page-alerts">
+    <div class="page-head"><h2>Lúc nào cần chú ý?</h2><p>Xem trước những giờ không khí có thể xấu đi để chuẩn bị khẩu trang hoặc đổi kế hoạch.</p></div>
+    <div class="scene" id="alertsScene"></div>
+    <div class="card">
+      <div class="row">
+        <label>Bắt đầu nhắc khi trời
+          <select id="alertLevel" onchange="renderAlerts();renderScenes()">
+            <option value="101">Hơi kém trở lên</option>
+            <option value="151">Xấu trở lên</option>
+          </select>
+        </label>
+        <button class="chip" onclick="enableNotify()">Nhắc tôi trên trình duyệt</button>
+      </div>
+      <div id="alerts"></div>
+    </div>
+    <div class="card"><h3>Một ngày tới theo từng giờ</h3><div id="alertBars"></div>
+      <p class="muted">Cột càng cao, giờ đó càng bụi. Đường ngang là mức bắt đầu cần chú ý mà bạn chọn.</p></div>
+  </section>
+
+  <!-- Khuyến nghị -->
+  <section class="page" id="page-advice">
+    <div class="page-head"><h2>Nên làm gì?</h2><p>Gợi ý đơn giản theo mức sạch bẩn và sinh hoạt của bạn.</p></div>
+    <div class="scene" id="adviceScene"></div>
+    <div class="card">
+      <div class="row"><label>Bạn là
+        <select id="profile" onchange="renderAdvice();renderScenes()">
+          <option value="normal">Người lớn khỏe mạnh</option>
+          <option value="sensitive">Trẻ em, người lớn tuổi hoặc dễ khó thở</option>
+          <option value="athlete">Hay chạy bộ, tập ngoài trời</option>
+          <option value="worker">Làm việc ngoài trời nhiều giờ</option>
+        </select></label></div>
+      <div id="advice"></div>
+    </div>
+    <div class="card"><h3>Sáu mức trời và cách ứng xử</h3><div id="levelCards"></div></div>
+  </section>
+
+  <!-- Lập kế hoạch -->
+  <section class="page" id="page-plan">
+    <div class="page-head"><h2>Chọn giờ ra ngoài</h2><p>Tìm lúc trời sạch nhất để chạy bộ, đi dạo hay hẹn bạn bè ngoài trời.</p></div>
+    <div class="scene" id="planScene"></div>
+    <div class="card">
+      <div class="row"><label>Bạn định ra ngoài bao lâu?
+        <select id="duration" onchange="renderPlan();renderScenes()">
+          <option value="1">1 giờ</option><option value="2" selected>2 giờ</option><option value="3">3 giờ</option>
+        </select></label></div>
+      <div id="plan"></div>
+    </div>
+    <div class="card"><h3>Lịch màu trời trong 3 ngày</h3><div id="planHeat"></div>
+      <p class="muted">Ô viền trắng là lúc đẹp nhất cho khoảng thời gian bạn chọn. Xanh là trong lành, đỏ là bụi.</p></div>
+  </section>
+
+  <!-- So sánh 5 thành phố -->
+  <section class="page" id="page-compare">
+    <div class="page-head"><h2>So sánh thành phố</h2><p>Nơi nào đang trong lành nhất, nơi nào sắp bụi hơn? Bấm vào một thành phố để xem riêng.</p></div>
+    <div class="scene" id="compareScene"></div>
+    <div class="card"><h3>Lúc này nơi nào sạch nhất?</h3><div id="compareNow"></div></div>
+    <div class="card"><h3>Lúc bụi nhất trong 3 ngày tới</h3><div id="comparePeak"></div></div>
+    <div class="card"><h3>Xem nhanh cả 5 nơi</h3><div id="compareTable"></div></div>
+  </section>
+
+  <!-- Giải thích -->
+  <section class="page" id="page-explain">
+    <div class="page-head"><h2>Vì sao vậy?</h2><p>Gió, mưa, nắng và hơi ẩm làm bầu trời sạch hơn hay bụi hơn như thế nào?</p></div>
+    <div class="scene" id="explainScene"></div>
+    <div class="card"><div id="explain"></div></div>
+    <div class="card"><h3>Bốn thứ làm trời đổi khác</h3><div id="weatherFactors"></div></div>
+    <div class="card"><h3>Thứ nào thường làm trời bụi nhất?</h3><div id="mainPollutantChart"></div>
+      <p class="muted">Đếm số giờ trong 3 ngày tới mà mỗi thứ đứng đầu. Bụi mịn thường gặp nhất; khí ozone hay tăng vào buổi chiều nắng.</p></div>
+  </section>
+
+  <!-- Hỏi đáp -->
+  <section class="page" id="page-chat">
+    <div class="page-head"><h2>Hỏi đáp</h2><p>Hỏi dữ liệu quá khứ mọi trường ở 5 thành phố, hoặc dự đoán chất lượng không khí 72 giờ tới. Tôi không khám bệnh và không xem theo quận hay huyện.</p></div>
+    <div class="scene" id="chatScene"></div>
+    <div class="card">
+      <div class="row">
+        <button class="chip" onclick="ask('Sáng mai có nên chạy bộ không?')">Sáng mai có nên chạy bộ không?</button>
+        <button class="chip" onclick="ask('Khi nào không khí tốt nhất?')">Khi nào không khí tốt nhất?</button>
+        <button class="chip" onclick="ask('Vì sao ô nhiễm tăng?')">Vì sao ô nhiễm tăng?</button>
+        <button class="chip" onclick="ask('So sánh 5 thành phố')">So sánh 5 thành phố</button>
+        <button class="chip" onclick="ask('Tháng trước Hà Nội mưa và bụi thế nào?')">Tháng trước Hà Nội mưa và bụi thế nào?</button>
+        <button class="chip" onclick="ask('Ngày bụi nhất trong lịch sử ở Hà Nội là ngày nào?')">Ngày bụi nhất trong lịch sử ở Hà Nội?</button>
+      </div>
+      <div class="chatlog" id="chatlog"></div>
+      <div class="chatrow">
+        <input id="chatInput" placeholder="Ví dụ: sáng mai chạy bộ được không?" onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chip" onclick="sendChat()">Gửi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Về ứng dụng / About -->
+  <section class="page" id="page-about">
+    <div class="page-head"><h2>Về ứng dụng</h2><p>Ứng dụng này dùng để làm gì, dữ liệu từ đâu, mô hình chính xác tới đâu?</p></div>
+
+    <div class="card">
+      <h3>Mục đích</h3>
+      <p style="line-height:1.65">Đây là hệ thống <b>cảnh báo sớm chất lượng không khí 1–3 ngày tới</b> cho 5 thành phố lớn. Từ 7 ngày dữ liệu gần nhất và dự báo thời tiết 72 giờ tới, mô hình dự báo từng giờ PM2.5, PM10 và O3, đổi thành chỉ số VN_AQI để người dùng biết khi nào không khí xấu đi, chất nào là chất chính và khung giờ nào sạch hơn để sắp xếp hoạt động ngoài trời.</p>
+      <div class="about-hero">
+        <div class="stat"><span class="muted">Thành phố</span><b>5</b><span class="muted">Hà Nội, TP.HCM, Đà Nẵng, Hải Phòng, Cần Thơ</span></div>
+        <div class="stat"><span class="muted">Tầm dự báo</span><b>72 giờ</b><span class="muted">theo từng giờ, xem mốc 24/48/72 giờ</span></div>
+        <div class="stat"><span class="muted">Dữ liệu học</span><b>128.180 dòng</b><span class="muted">25.636 giờ cho mỗi thành phố</span></div>
+        <div class="stat"><span class="muted">Mốc dự báo hiện tại</span><b>24/12/2026 23:00</b><span class="muted">cuối dữ liệu lịch sử, chưa thời gian thực</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dữ liệu</h3>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><th>Nguồn duy nhất</th><td>Open-Meteo: Air Quality API/CAMS cho chất ô nhiễm và Historical Weather API/ERA5 cho thời tiết, cùng tọa độ và múi giờ Asia/Ho_Chi_Minh.</td></tr>
+          <tr><th>Khoảng dữ liệu</th><td>2024-01-21 20:00 đến 2026-12-24 23:00, liên tục theo giờ; khoảng chung khi biến dự báo thời tiết đầy đủ cho cả 5 thành phố.</td></tr>
+          <tr><th>19 trường chính</th><td>9 trường không khí: PM2.5, PM10, O3, NO2, SO2, CO, bụi, độ sâu quang học aerosol, chỉ số UV. 10 trường thời tiết: nhiệt độ, độ ẩm, điểm sương, áp suất, mây, tốc độ/hướng/gió giật, mưa, bức xạ mặt trời.</td></tr>
+          <tr><th>Dự báo thời tiết tương lai</th><td>11 cột <b>fc_*</b> từ bản dự báo phát hành 72 giờ trước giờ đích (previous_day3), đưa vào decoder của TFT. Đây là thông tin biết trước tại thời điểm dự báo, không dùng quan trắc tương lai thật nên không rò rỉ dữ liệu.</td></tr>
+          <tr><th>Chia tập</th><td>Train đến 2025-06-30; validation 2025-07-01 đến 2025-12-31 để chọn mô hình; test từ 2026-01-01 để đo cuối cùng.</td></tr>
+          <tr><th>Phạm vi không gian</th><td>Giá trị ô lưới mô hình đại diện cấp thành phố, không phải số đo tại trạm quan trắc và không đủ chi tiết cho quận/huyện.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+
+    <div class="card">
+      <h3>Sơ đồ pipeline train và dự báo</h3>
+      <p class="muted">Đọc từ trái sang phải: dữ liệu lịch sử của 5 thành phố được cắt thành cửa sổ 7 ngày, TFT kết hợp với lịch và dự báo thời tiết đã biết trước để dự báo 3 ngày, rồi đổi nồng độ thành VN_AQI cho app.</p>
+      <div class="flow" role="img" aria-label="Sơ đồ pipeline từ dữ liệu 5 thành phố qua TFT tới VN_AQI và ứng dụng">
+        <div class="flow-step"><b>1. Dữ liệu 5 thành phố</b><span>Open-Meteo CAMS + ERA5<br>128.180 dòng giờ<br>19 trường chính</span></div><div class="flow-arrow">→</div>
+        <div class="flow-step"><b>2. Encoder 168 giờ</b><span>7 ngày quá khứ: chất ô nhiễm, thời tiết, lịch và thành phố</span></div><div class="flow-arrow">→</div>
+        <div class="flow-step"><b>3. TFT</b><span>Variable selection<br>LSTM + attention<br>146.392 tham số</span></div><div class="flow-arrow">→</div>
+        <div class="flow-step"><b>4. Decoder 72 giờ</b><span>Lịch tương lai + 11 cột fc_* previous_day3, không dùng quan trắc tương lai</span></div><div class="flow-arrow">→</div>
+        <div class="flow-step"><b>5. PM2.5 · PM10 · O3</b><span>q10 / q50 / q90 theo từng giờ; q50 là dự báo chính</span></div><div class="flow-arrow">→</div>
+        <div class="flow-step"><b>6. VN_AQI → app</b><span>NowCast cho bụi, lấy chỉ số lớn nhất, hiện cảnh báo và khung giờ sạch</span></div>
+      </div>
+      <div class="split-bar" role="img" aria-label="Chia dữ liệu theo thời gian train validation test">
+        <div class="split-train">TRAIN<br>2024-01-21 → 2025-06-30</div>
+        <div class="split-val">VALIDATION<br>2025-07-01 → 2025-12-31</div>
+        <div class="split-test">TEST<br>2026-01-01 → 2026-12-09*</div>
+      </div>
+      <p class="chart-caption">Cách đọc: độ dài các đoạn chỉ minh họa thứ tự thời gian, không xáo trộn dữ liệu. Validation dùng chọn cấu hình/checkpoint, test chỉ đo cuối cùng. *Dữ liệu kéo tới 2026-12-24 để tạo forecast app; khoảng test so sánh giữ tới 2026-12-09 như các vòng trước.</p>
+      <p class="chart-conclusion"><b>Kết luận:</b> điểm mới của vòng 4 là 5 chuỗi thành phố và dự báo thời tiết biết trước trong decoder, vẫn giữ nguyên tắc không rò rỉ quan trắc tương lai.</p>
+    </div>
+
+    <div class="card">
+      <h3>Thông số mô hình TFT</h3>
+      <p class="muted">TFT là Temporal Fusion Transformer: encoder đọc 168 giờ quá khứ, decoder dự báo 72 giờ tới, kết hợp biến tĩnh theo thành phố, biến quá khứ và biến biết trước tương lai như lịch + dự báo thời tiết. Attention giúp mô hình tự chú ý vào giờ và biến quan trọng; đầu ra gồm q10/q50/q90 để hiện khoảng dao động.</p>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><th>Đầu vào / đầu ra</th><td>Encoder 168 giờ → decoder 72 giờ; dự báo PM2.5, PM10, O3 theo quantile 0,1 / 0,5 / 0,9.</td></tr>
+          <tr><th>Tinh chỉnh Optuna</th><td>8 trial; trial tốt nhất số 2, val_loss 25,56.</td></tr>
+          <tr><th>Cấu hình tốt nhất</th><td>hidden_size 16, 2 attention heads, hidden_continuous_size 32, dropout 0,264, learning rate 0,00183, weight decay 6,29×10⁻⁶, 1 lớp LSTM, 146.392 tham số.</td></tr>
+          <tr><th>Train final</th><td>Batch 64, tối đa 15 epoch, early stopping patience 3; dừng sau 4 epoch, checkpoint tốt nhất epoch 0, val_loss 27,40.</td></tr>
+          <tr><th>Biến decoder nổi bật</th><td>Hướng gió dự báo, giờ trong ngày, tốc độ gió, mây, độ ẩm và áp suất là nhóm biến tương lai được mô hình chú ý nhiều.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="diagram-grid">
+        <div class="diagram-box">
+          <h4>Kiến trúc TFT rút gọn</h4>
+          <svg class="chart" viewBox="0 0 520 360" role="img" aria-label="Sơ đồ kiến trúc TFT rút gọn">
+            <defs><marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6z" fill="#38bdf8"/></marker></defs>
+            <rect x="8" y="18" width="145" height="62" rx="10" fill="#164e63"/><text x="80" y="43" text-anchor="middle" fill="#fff" font-weight="700">Biến tĩnh</text><text x="80" y="64" text-anchor="middle" fill="#bae6fd" font-size="12">thành phố · lat/lon</text>
+            <rect x="8" y="112" width="145" height="74" rx="10" fill="#14532d"/><text x="80" y="139" text-anchor="middle" fill="#fff" font-weight="700">Quá khứ 168 giờ</text><text x="80" y="160" text-anchor="middle" fill="#bbf7d0" font-size="12">19 trường + lịch</text>
+            <rect x="8" y="218" width="145" height="74" rx="10" fill="#713f12"/><text x="80" y="245" text-anchor="middle" fill="#fff" font-weight="700">Biết trước 72 giờ</text><text x="80" y="266" text-anchor="middle" fill="#fde68a" font-size="12">lịch + fc_* thời tiết</text>
+            <path d="M153 49H205M153 149H205M153 255H205" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrA)"/>
+            <rect x="210" y="92" width="128" height="112" rx="12" fill="#1d4ed8"/><text x="274" y="132" text-anchor="middle" fill="#fff" font-weight="700">Variable</text><text x="274" y="153" text-anchor="middle" fill="#fff" font-weight="700">selection</text><text x="274" y="178" text-anchor="middle" fill="#bfdbfe" font-size="12">chọn biến quan trọng</text>
+            <path d="M338 148H382" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrA)"/>
+            <rect x="387" y="62" width="122" height="78" rx="12" fill="#6d28d9"/><text x="448" y="94" text-anchor="middle" fill="#fff" font-weight="700">LSTM</text><text x="448" y="116" text-anchor="middle" fill="#ddd6fe" font-size="12">encoder–decoder</text>
+            <rect x="387" y="166" width="122" height="78" rx="12" fill="#be185d"/><text x="448" y="198" text-anchor="middle" fill="#fff" font-weight="700">Attention</text><text x="448" y="220" text-anchor="middle" fill="#fbcfe8" font-size="12">2 heads · giờ nào quan trọng</text>
+            <path d="M448 140V162M448 244V282" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrA)"/>
+            <rect x="342" y="286" width="167" height="58" rx="12" fill="#0f766e"/><text x="425" y="311" text-anchor="middle" fill="#fff" font-weight="700">q10 · q50 · q90</text><text x="425" y="331" text-anchor="middle" fill="#ccfbf1" font-size="12">PM2.5 · PM10 · O3</text>
+          </svg>
+          <p class="chart-caption">Cách đọc: ba nhóm đầu vào đi qua bộ chọn biến; LSTM giữ nhịp thời gian, attention nhấn vào các giờ/biến hữu ích, đầu ra là ba mức dự báo cho mỗi chất.</p>
+        </div>
+        <div class="diagram-box">
+          <h4>Attention tập trung vào giờ nào?</h4>
+          <div id="aboutAttention"></div>
+          <p class="chart-caption">Biểu đồ chỉ hiện 10 vị trí có attention cao nhất từ attention_mean_v4.npy; vị trí 167 là giờ gần nhất, 0 là 7 ngày trước. Trục dọc là tỷ trọng attention (%).</p>
+          <p class="chart-conclusion"><b>Kết luận:</b> attention cao nhất ở các giờ gần nhất (167, 166, 165) và có một cụm quanh vị trí 143–146, tức khoảng một ngày trước giờ gần nhất.</p>
+        </div>
+      </div>
+      <p class="about-note">Best epoch vẫn là 0 cho thấy overfit chưa hết hẳn. Điểm cải thiện của vòng 4 đến từ 5 chuỗi thành phố và dự báo thời tiết vào decoder, không phải từ train lâu hơn.</p>
+    </div>
+
+
+    <div class="card">
+      <h3>Biểu đồ quá trình train</h3>
+      <div class="diagram-grid">
+        <div class="diagram-box">
+          <h4>Optuna: val_loss của 8 trial</h4>
+          <div id="aboutOptuna"></div>
+          <p class="chart-caption">Mỗi cột là best val_loss của một cấu hình; cột thấp hơn là tốt hơn. Trial 2 được tô xanh vì thấp nhất: 25,56.</p>
+          <p class="chart-conclusion"><b>Kết luận:</b> cấu hình nhỏ hidden_size 16, dropout 0,264 thắng các cấu hình lớn hơn trong ngân sách 8 trial.</p>
+        </div>
+        <div class="diagram-box">
+          <h4>TFT final: loss theo epoch</h4>
+          <div id="aboutHistory"></div>
+          <p class="chart-caption">Đường xanh là val_loss, đường cam là train_loss còn ghi được. Epoch 0 là checkpoint được chọn; sau 3 epoch không cải thiện, early stopping dừng ở epoch 3.</p>
+          <p class="chart-conclusion"><b>Kết luận:</b> train_loss giảm nhưng val_loss không giảm theo, dấu hiệu overfit chưa hết; lấy checkpoint epoch 0 là lựa chọn đúng theo validation.</p>
+        </div>
+      </div>
+      <p class="muted">Nguồn số liệu: optuna_trials_v4.csv và train_history_tft_v4_by_epoch.csv trong kết quả vòng 4. Train_loss epoch 3 không được ghi trong CSV nên đường cam dừng ở epoch 2, không nội suy.</p>
+    </div>
+
+    <div class="card">
+      <h3>Độ chính xác</h3>
+      <p class="muted">MAE là sai số tuyệt đối trung bình, đơn vị µg/m³, càng thấp càng tốt. Bảng dưới là PM2.5 mốc 24 giờ trên test.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Mô hình</th><th>Hà Nội MAE</th><th>Hà Nội MAPE</th><th>TP.HCM MAE</th><th>TP.HCM MAPE</th></tr></thead>
+        <tbody>
+          <tr><td><b>TFT v4 (app đang dùng)</b></td><td>15,29</td><td>40,66%</td><td>8,52</td><td>31,68%</td></tr>
+          <tr><td>LSTM v4</td><td>14,79</td><td>36,59%</td><td>7,78</td><td>28,28%</td></tr>
+        </tbody>
+      </table></div>
+      <div class="about-hero">
+        <div class="stat"><span class="muted">VN_AQI đúng mức, TFT v4</span><b>59,34%</b><span class="muted">Hà Nội + TP.HCM trên test</span></div>
+        <div class="stat"><span class="muted">Bắt được cảnh báo AQI ≥101</span><b>52,51%</b><span class="muted">recall trên test</span></div>
+        <div class="stat"><span class="muted">Bắt được cảnh báo AQI ≥151</span><b>22,64%</b><span class="muted">recall trên test</span></div>
+        <div class="stat"><span class="muted">Sai số AQI trung bình</span><b>20,19</b><span class="muted">điểm AQI, TFT v4</span></div>
+      </div>
+      <p class="muted">Chỉ tiêu PM2.5 MAE ≤15 µg/m³ đạt ở TP.HCM và đạt ở Hà Nội với LSTM v4; TFT v4 Hà Nội 15,29 suýt đạt. Chỉ tiêu MAPE ≤12% chưa đạt ở mô hình nào.</p>
+    </div>
+
+    <div class="card">
+      <h3>So sánh với mô hình khác</h3>
+      <p class="muted">MAE trung bình Hà Nội + TP.HCM trên 3 chất và mốc 24/48/72 giờ. Cột ngắn hơn là sai số thấp hơn. Validation dùng để chọn mô hình, test chỉ để đo cuối cùng.</p>
+      <div class="compare-legend"><span><i style="background:#38bdf8"></i>Validation</span><span><i style="background:#4ade80"></i>Test</span></div>
+      <div id="aboutCompare"></div>
+
+
+      <div class="diagram-grid">
+        <div class="diagram-box">
+          <h4>PM2.5 24 giờ: MAE theo mô hình</h4>
+          <div id="aboutPmMaeModels"></div>
+          <p class="chart-caption">Test, đơn vị µg/m³, cột ngắn hơn là tốt hơn. Đường tham chiếu 15 µg/m³ là chỉ tiêu MAE của đề.</p>
+          <p class="chart-conclusion"><b>Kết luận:</b> LSTM v4 thấp nhất ở cả hai thành phố; TFT v4 thứ hai ở Hà Nội nhưng chưa phải thấp nhất ở TP.HCM.</p>
+        </div>
+        <div class="diagram-box">
+          <h4>PM2.5 24 giờ: MAPE theo mô hình</h4>
+          <div id="aboutPmMapeModels"></div>
+          <p class="chart-caption">Test, đơn vị %, cột ngắn hơn là tốt hơn. Mọi mô hình đều xa chỉ tiêu 12%, kể cả persistence và seasonal naive.</p>
+          <p class="chart-conclusion"><b>Kết luận:</b> MAPE thấp nhất vẫn khoảng 36,59% ở Hà Nội và 27,59% ở TP.HCM, nên đây là giới hạn của bài toán dự báo từng giờ chứ không riêng TFT.</p>
+        </div>
+      </div>
+      <p class="muted">Nguồn: comparison_main_cities_v4.csv. Không đưa ensemble v3 vào biểu đồ hai thành phố vì số của nó chỉ có Hà Nội do lệch gốc dự báo TP.HCM. ARIMA dùng gốc cách 24 giờ (n=341 mỗi thành phố) thay vì 6 giờ; iTransformer và các model vòng 1–3 train trên dữ liệu/giao thức cũ, chưa có 5 thành phố và fc_* như vòng 4. Vì vậy biểu đồ dùng để đối chiếu xu hướng và chọn mô hình bằng validation, không khẳng định mọi model được train hoàn toàn như nhau.</p>
+      <div class="diagram-grid">
+        <div class="diagram-box">
+          <h4>PM2.5 MAE theo tầm dự báo</h4>
+          <div id="aboutHorizon"></div>
+          <p class="chart-caption">Bốn đường là TFT v4/LSTM v4 tại Hà Nội và TP.HCM trên test; trục dọc là MAE µg/m³, càng thấp càng tốt.</p>
+          <p class="chart-conclusion"><b>Kết luận:</b> LSTM tốt hơn ở 24 giờ, nhưng TFT ổn định hơn khi kéo tới 72 giờ, đặc biệt ở Hà Nội.</p>
+        </div>
+        <div class="diagram-box">
+          <h4>VN_AQI: đúng mức và bắt cảnh báo</h4>
+          <div id="aboutVnAqi"></div>
+          <p class="chart-caption">Cột là phần trăm trên test Hà Nội + TP.HCM. “Bắt cảnh báo” là recall: trong các giờ thật sự vượt mốc, mô hình báo được bao nhiêu phần trăm.</p>
+          <p class="chart-conclusion"><b>Kết luận:</b> LSTM đúng mức hơn, nhưng TFT bắt cảnh báo tốt hơn rõ rệt ở cả mốc 101 và 151; vẫn còn bỏ sót nhiều đợt xấu.</p>
+        </div>
+      </div>
+      <div class="diagram-grid">
+        <div class="diagram-box">
+          <h4>Biến quá khứ được chú ý nhất</h4>
+          <div id="aboutImportanceEncoder"></div>
+          <p class="chart-caption">Tỷ trọng variable importance phía encoder, lấy từ variable_importance_encoder_variables_v4.csv. Đây là mức mô hình dùng biến, không tự nó chứng minh quan hệ nhân quả.</p>
+          <p class="chart-conclusion"><b>Kết luận:</b> thứ trong tuần, PM2.5 và O3 gần đây là ba tín hiệu quá khứ nổi bật nhất.</p>
+        </div>
+        <div class="diagram-box">
+          <h4>Biến tương lai được chú ý nhất</h4>
+          <div id="aboutImportanceDecoder"></div>
+          <p class="chart-caption">Tỷ trọng variable importance phía decoder, lấy từ variable_importance_decoder_variables_v4.csv; fc_* là dự báo thời tiết biết trước.</p>
+          <p class="chart-conclusion"><b>Kết luận:</b> hướng/tốc độ gió dự báo và giờ trong ngày đứng đầu, khớp cơ chế gió thổi loãng bụi và nhịp ngày của ô nhiễm.</p>
+        </div>
+      </div>
+      <p class="muted">LSTM v4 thắng validation, TFT v4 thắng test và được app dùng vì thắng mốc TFT vòng 1 trên validation. ARIMA dùng gốc dự báo thưa hơn và các vòng cũ có lượng dữ liệu train khác nhau, nên bảng này để đối chiếu xu hướng, không phải mọi mô hình đều train trên đúng cùng một dữ liệu.</p>
+    </div>
+
+    <div class="card">
+      <h3>Giới hạn cần biết</h3>
+      <ul>
+        <li><b>MAPE 12% chưa đạt</b> là thiếu sót đã ghi nhận của bài toán; dự báo từng giờ ở mốc 24 giờ biến động mạnh, nhất là khi nồng độ có giờ gần 0.</li>
+        <li>Forecast hiện tính từ cuối dữ liệu lịch sử 2026-12-24 23:00, <b>chưa phải thời gian thực</b>.</li>
+        <li>Chỉ đại diện <b>cấp thành phố</b>, không dự báo quận/huyện hay vị trí cá nhân.</li>
+        <li>VN_AQI dự báo tính từ PM2.5/PM10/O3 nên là cận dưới của VN_AQI đủ 6 chất.</li>
+        <li>Cảnh báo còn bỏ sót nhiều đợt xấu; khuyến nghị chỉ là phòng tránh chung, <b>không thay tư vấn y tế</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Số liệu thời tiết và không khí lấy từ Open-Meteo. Đây là mức chung cho cả thành phố, không phải số đo ngay trước nhà bạn. Gợi ý ở đây chỉ để phòng tránh hằng ngày, không thay lời khuyên của bác sĩ.
+  </footer>
+</main>
+</div>
+
+<script>
+const DATA = __APP_DATA__;
+const CITY_ORDER = ['HaNoi','HoChiMinh','DaNang','HaiPhong','CanTho'].filter(c=>DATA.cities[c]);
+const PAGES = [
+  ['overview','Hôm nay thế nào?','M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1'],
+  ['forecast','Dự báo 3 ngày','M4 19V5M4 19h16M7 15l4-5 3 3 5-7'],
+  ['alerts','Lúc nào cần chú ý?','M12 4L3 20h18L12 4zM12 10v5M12 18h.01'],
+  ['advice','Nên làm gì?','M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z'],
+  ['plan','Chọn giờ ra ngoài','M5 5h14v15H5zM5 10h14M9 3v4M15 3v4'],
+  ['compare','So sánh thành phố','M5 20V10M12 20V4M19 20v-8'],
+  ['explain','Vì sao vậy?','M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2a6 6 0 0 1 4-10z'],
+  ['chat','Hỏi đáp','M4 5h16v11H9l-5 4V5z']
+];
+let city = CITY_ORDER[0], rangeHours = 72, page = 'overview';
+const LEVELS = [[50,'Tốt','#00e400','Trời trong, ra ngoài thoải mái.'],
+  [100,'Trung bình','#ffff00','Tạm ổn; ai dễ khó thở nên để ý một chút.'],
+  [150,'Kém','#ff7e00','Ai dễ khó thở nên bớt vận động mạnh và đeo khẩu trang lọc bụi.'],
+  [200,'Xấu','#ff0000','Bớt ra ngoài, đóng cửa sổ, có máy lọc thì bật lên.'],
+  [300,'Rất xấu','#8f3f97','Ở trong nhà; chỉ ra ngoài khi thật cần và đeo khẩu trang thật khít.'],
+  [500,'Nguy hại','#7e0023','Rất nguy hiểm cho sức khỏe, tránh ra ngoài.']];
+const POLLUTANT_NAME = {pm2_5:'bụi mịn PM2.5', pm10:'bụi PM10', ozone:'khí ozone'};
+const fmtT = s => new Date(s).toLocaleString('vi-VN',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const fmtD = s => new Date(s).toLocaleDateString('vi-VN',{weekday:'short',day:'2-digit',month:'2-digit'});
+const levelOf = aqi => LEVELS.find(l => aqi <= l[0]) || LEVELS[5];
+const C = () => DATA.cities[city];
+const F = () => C().forecast.slice(0, rangeHours);
+const peakOf = f => f.reduce((a,b)=>b.vn_aqi_q50>a.vn_aqi_q50?b:a);
+const bestOf = f => f.reduce((a,b)=>b.vn_aqi_q50<a.vn_aqi_q50?b:a);
+
+
+/* ---------- cảnh minh họa kiểu app thời tiết ---------- */
+let sceneUid = 0;
+const CITY_SEED = {HaNoi:3,HoChiMinh:7,DaNang:5,HaiPhong:9,CanTho:4};
+function skyColors(aqi,hour){
+  const day = hour>=6 && hour<18;
+  if(aqi>200) return day?['#6b4a63','#a9746e','#d8a37e']:['#171126','#34243f','#5b3a4a'];
+  if(aqi>150) return day?['#7d6a7a','#c58b6d','#ecc39a']:['#141a30','#33283f','#66465a'];
+  if(aqi>100) return day?['#6f93ad','#c9b489','#f2d5a0']:['#101b33','#2d3552','#66566b'];
+  if(aqi>50) return day?['#4f9fd8','#9fd3ef','#e8f6ff']:['#0b1d3a','#24466f','#52799b'];
+  return day?['#1597e5','#7ed6f7','#e9fbff']:['#071733','#173d68','#35618d'];
+}
+function landmarkSVG(key,base){
+  // Địa danh vẽ tay dạng bóng hình, mỗi thành phố một dấu hiệu riêng.
+  if(key==='HaNoi') return `
+    <path d="M0 ${base-18} Q180 ${base-42} 360 ${base-18} T720 ${base-18} V${base} H0Z" fill="#2e7d6b" opacity=".55"/>
+    <g fill="#18324a"><rect x="318" y="${base-62}" width="54" height="44"/><path d="M310 ${base-62} L345 ${base-88} L380 ${base-62}Z"/><rect x="338" y="${base-112}" width="14" height="28"/><path d="M330 ${base-112} L345 ${base-128} L360 ${base-112}Z"/></g>
+    <g stroke="#274b63" stroke-width="5" fill="none"><path d="M20 ${base-34} Q150 ${base-86} 280 ${base-34}"/><path d="M440 ${base-34} Q570 ${base-86} 700 ${base-34}"/></g>
+    <ellipse cx="345" cy="${base-8}" rx="150" ry="10" fill="#7dd3fc" opacity=".45"/>`;
+  if(key==='HoChiMinh') return `
+    <g fill="#17324f"><path d="M500 ${base} L522 ${base-178} L544 ${base}Z"/><rect x="518" y="${base-196}" width="8" height="24"/>
+    <path d="M408 ${base} L430 ${base-126} L462 ${base-104} L452 ${base}Z"/><rect x="424" y="${base-142}" width="34" height="9" rx="4"/></g>
+    <path d="M0 ${base-6} Q180 ${base-28} 360 ${base-8} T720 ${base-12} V${base+16} H0Z" fill="#2563eb" opacity=".5"/>
+    <path d="M60 ${base+2} Q240 ${base-12} 430 ${base+2} T700 ${base-2}" stroke="#bae6fd" stroke-width="3" fill="none" opacity=".65"/>`;
+  if(key==='DaNang') return `
+    <path d="M0 ${base-54} L120 ${base-118} L245 ${base-54}Z" fill="#2f6f5e" opacity=".65"/>
+    <path d="M470 ${base-48} L600 ${base-104} L720 ${base-48}Z" fill="#2f6f5e" opacity=".5"/>
+    <path d="M90 ${base-42} Q360 ${base-112} 650 ${base-42}" stroke="#f59e0b" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M610 ${base-58} q42-34 72-8 q-30 4-34 22 q-20-16-38-14Z" fill="#f97316"/>
+    <g stroke="#334155" stroke-width="4"><path d="M170 ${base-66}v34M280 ${base-82}v50M390 ${base-86}v54M500 ${base-72}v40"/></g>
+    <path d="M0 ${base-8} Q120 ${base-24} 240 ${base-8} T480 ${base-8} T720 ${base-8} V${base+16} H0Z" fill="#0284c7" opacity=".62"/>`;
+  if(key==='HaiPhong') return `
+    <g stroke="#243b53" stroke-width="7" fill="none" stroke-linecap="round"><path d="M110 ${base}V${base-128}H300M110 ${base-128}L245 ${base-58}M245 ${base-58}v42"/>
+    <path d="M470 ${base}V${base-108}H650M470 ${base-108}L590 ${base-48}M590 ${base-48}v34"/></g>
+    <g fill="#315b7d"><rect x="70" y="${base-34}" width="92" height="24"/><rect x="180" y="${base-28}" width="76" height="18"/><rect x="430" y="${base-30}" width="88" height="20"/></g>
+    <path d="M0 ${base-4} Q180 ${base-20} 360 ${base-5} T720 ${base-8} V${base+16} H0Z" fill="#0369a1" opacity=".55"/>
+    <g><path d="M650 ${base} q4-48-18-72" stroke="#3f6212" stroke-width="7" fill="none"/><circle cx="622" cy="${base-82}" r="24" fill="#dc2626" opacity=".9"/><circle cx="650" cy="${base-96}" r="20" fill="#ef4444"/><circle cx="676" cy="${base-76}" r="18" fill="#f97316"/></g>`;
+  return `
+    <g stroke="#334155" stroke-width="6" fill="none"><path d="M70 ${base-28} Q360 ${base-74} 680 ${base-28}"/><path d="M360 ${base-28}V${base-150}"/><path d="M360 ${base-146}L150 ${base-42}M360 ${base-146}L570 ${base-42}M360 ${base-118}L230 ${base-48}M360 ${base-118}L500 ${base-48}"/></g>
+    <path d="M0 ${base-8} Q180 ${base-28} 360 ${base-8} T720 ${base-10} V${base+16} H0Z" fill="#0e7490" opacity=".62"/>
+    <g><path d="M118 ${base-18} h118 l-18 20h-82Z" fill="#7c2d12"/><rect x="154" y="${base-48}" width="58" height="30" rx="5" fill="#fef3c7"/><path d="M146 ${base-48} L183 ${base-72} L220 ${base-48}Z" fill="#b45309"/></g>
+    <g fill="#166534"><path d="M640 ${base} q-4-54-30-78 q34 8 42 38 q8-30 38-40 q-14 42-22 80Z"/></g>`;
+}
+function landmarkIcon(key){
+  const aqi=DATA.cities[key].current.vn_aqi, c=skyColors(aqi,10);
+  return `<svg width="34" height="24" viewBox="0 0 720 240" aria-hidden="true"><rect width="720" height="240" fill="${c[1]}"/><circle cx="610" cy="48" r="30" fill="#fde68a"/>${landmarkSVG(key,224)}</svg>`;
+}
+function personSVG(kind,x,y,scale=1){
+  const mask = kind==='mask'||kind==='alert';
+  if(kind==='indoor') return `<g transform="translate(${x} ${y}) scale(${scale})">
+    <rect x="-54" y="-72" width="108" height="82" rx="8" fill="#fef3c7"/><path d="M-64 -70 L0 -112 L64 -70Z" fill="#b45309"/>
+    <rect x="-34" y="-54" width="68" height="46" rx="5" fill="#bae6fd"/><circle cx="0" cy="-34" r="11" fill="#8d5524"/><path d="M-16 -8 q16-18 32 0Z" fill="#2563eb"/></g>`;
+  const run = kind==='run';
+  return `<g transform="translate(${x} ${y}) scale(${scale})" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="-66" r="13" fill="#8d5524"/>
+    ${mask?'<rect x="-11" y="-64" width="22" height="11" rx="5" fill="#f8fafc"/>':''}
+    <path d="M0 -52 L${run?8:-2} -18" stroke="#2563eb" stroke-width="13"/>
+    <path d="${run?'M4 -44 L-24 -30 M6 -42 L30 -54':'M-2 -44 L-24 -24 M0 -44 L24 -28'}" stroke="#8d5524" stroke-width="8" fill="none"/>
+    <path d="${run?'M8 -18 L-18 8 L-34 4 M8 -18 L34 -2 L48 12':'M-2 -18 L-14 16 M-2 -18 L14 16'}" stroke="#1e3a5f" stroke-width="10" fill="none"/>
+    ${kind==='chat'?'<g><rect x="28" y="-96" width="58" height="34" rx="12" fill="#fff"/><path d="M42 -64 L34 -48 L56 -62Z" fill="#fff"/><circle cx="45" cy="-79" r="4" fill="#38bdf8"/><circle cx="58" cy="-79" r="4" fill="#38bdf8"/><circle cx="71" cy="-79" r="4" fill="#38bdf8"/></g>':''}
+    ${kind==='alert'?'<g><path d="M42 -104 L72 -52 H12Z" fill="#facc15" stroke="#92400e" stroke-width="4"/><path d="M42 -88v18M42 -62h.01" stroke="#92400e" stroke-width="6"/></g>':''}
+  </g>`;
+}
+function sceneSVG(key,aqi,opts={}){
+  const c=DATA.cities[key].current;
+  const hour=opts.hour ?? new Date(DATA.cities[key].updated_at.replace(' ','T')).getHours();
+  const day=hour>=6&&hour<18, cols=skyColors(aqi,hour), uid='g'+(++sceneUid);
+  const cloudN=Math.max(1,Math.round((opts.cloud ?? c.cloud_cover)/22));
+  const clouds=Array.from({length:cloudN},(_,i)=>{
+    const x=70+((i*137+CITY_SEED[key]*31)%590), y=34+((i*29)%58), sc=.75+((i*17)%40)/80;
+    return `<g transform="translate(${x} ${y}) scale(${sc})" fill="#fff" opacity="${day?.82:.38}"><ellipse cx="0" cy="0" rx="46" ry="20"/><ellipse cx="-28" cy="7" rx="32" ry="16"/><ellipse cx="30" cy="7" rx="36" ry="17"/></g>`;
+  }).join('');
+  const rain=(opts.rain ?? c.precipitation)>0 ? Array.from({length:34},(_,i)=>{
+    const x=18+(i*41)%690,y=70+(i*53)%105;return `<path d="M${x} ${y} l-7 18" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" opacity=".75"/>`;
+  }).join('') : '';
+  const windN=Math.min(7,Math.max(1,Math.round((opts.wind ?? c.wind_speed_10m)/3)));
+  const wind=Array.from({length:windN},(_,i)=>{
+    const y=58+i*22,x=35+((i*83)%180);return `<path d="M${x} ${y} q70-18 135 0 q28 8 18 24" stroke="#e0f2fe" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>`;
+  }).join('');
+  const sunX=90+Math.max(0,Math.min(12,hour-6))/12*540, sunY=day?118-Math.sin(Math.max(0,Math.min(12,hour-6))/12*Math.PI)*76:62;
+  const celestial=day
+    ? `<circle cx="${sunX}" cy="${sunY}" r="30" fill="#fde047"/><circle cx="${sunX}" cy="${sunY}" r="44" fill="#fde047" opacity=".22"/>`
+    : `<circle cx="612" cy="58" r="27" fill="#fef9c3"/><circle cx="600" cy="50" r="24" fill="${cols[0]}"/>${[[90,42],[180,72],[300,36],[450,66],[540,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#fff" opacity=".8"/>`).join('')}`;
+  const buildings=Array.from({length:15},(_,i)=>{
+    const w=34+((i*23+CITY_SEED[key]*7)%30), h=42+((i*47+CITY_SEED[key]*19)%105), x=i*50-8;
+    return `<rect x="${x}" y="${224-h}" width="${w}" height="${h}" rx="3" fill="#1e3a5f" opacity="${.48+((i%4)*.1)}"/>`;
+  }).join('');
+  const trees=[42,132,588,676].map((x,i)=>`<g><rect x="${x-3}" y="196" width="7" height="28" fill="#713f12"/><circle cx="${x}" cy="184" r="${20+(i%2)*5}" fill="#22c55e" opacity=".9"/><circle cx="${x-16}" cy="196" r="14" fill="#16a34a"/><circle cx="${x+16}" cy="196" r="14" fill="#4ade80"/></g>`).join('');
+  const haze=Math.min(.62,Math.max(0,(aqi-45)/260));
+  const kind=opts.person || (aqi>150?'indoor':aqi>100?'mask':'walk');
+  return `<svg viewBox="0 0 720 260" role="img" aria-label="Cảnh minh họa ${DATA.cities[key].name}, mức ${levelOf(aqi)[1]}">
+    <defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cols[0]}"/><stop offset=".62" stop-color="${cols[1]}"/><stop offset="1" stop-color="${cols[2]}"/></linearGradient></defs>
+    <rect width="720" height="260" fill="url(#${uid})"/>${celestial}${clouds}${wind}${rain}
+    ${buildings}${landmarkSVG(key,224)}
+    <rect y="222" width="720" height="38" fill="#14532d"/><path d="M0 224 Q180 212 360 224 T720 222 V260 H0Z" fill="#166534"/>
+    ${trees}${personSVG(kind,opts.personX||112,224,1.02)}
+    <rect width="720" height="260" fill="#d6c7b2" opacity="${haze}"/>
+  </svg>`;
+}
+function weatherWords(c){
+  const bits=[];
+  bits.push(c.precipitation>0?'đang có mưa':c.cloud_cover>=75?'trời nhiều mây':c.cloud_cover<=25?'trời quang':'trời có mây');
+  bits.push(c.wind_speed_10m>=15?'gió khá mạnh':c.wind_speed_10m<7?'gió nhẹ':'gió vừa');
+  bits.push(`${c.temperature_2m}°C`);
+  return bits.join(' · ');
+}
+function sceneBlock(key,aqi,title,sub,opts={}){
+  return sceneSVG(key,aqi,opts)+`<div class="scene-caption"><b>${title}</b><span>${sub}</span></div>`;
+}
+function renderScenes(){
+  const c=C().current, f=C().forecast, peak=peakOf(f.slice(0,24)), best=bestOf(f);
+  const peakHour=new Date(peak.timestamp).getHours(), bestHour=new Date(best.timestamp).getHours();
+  const durEl=document.getElementById('duration'), dur=durEl?+durEl.value:2, bw=bestWindow(city,dur);
+  const profileEl=document.getElementById('profile'), profile=profileEl?profileEl.value:'normal';
+  const advicePerson=peak.vn_aqi_q50>150?'indoor':peak.vn_aqi_q50>100?'mask':profile==='athlete'?'run':'walk';
+  const set=(id,html)=>{const el=document.getElementById(id); if(el) el.innerHTML=html;};
+  set('overviewScene',sceneBlock(city,c.vn_aqi,`${C().name} lúc này: ${levelOf(c.vn_aqi)[1].toLowerCase()}`,weatherWords(c)));
+  set('forecastScene',sceneBlock(city,peak.vn_aqi_q50,`Lúc bụi nhất sắp tới: ${fmtT(peak.timestamp)}`,`Mức ${levelOf(peak.vn_aqi_q50)[1].toLowerCase()} · lúc sạch nhất ${fmtT(best.timestamp)}`,{hour:peakHour,person:peak.vn_aqi_q50>100?'mask':'walk'}));
+  set('alertsScene',sceneBlock(city,peak.vn_aqi_q50,`Chuẩn bị trước giờ bụi nhất`,`${fmtT(peak.timestamp)} · mức ${levelOf(peak.vn_aqi_q50)[1].toLowerCase()}`,{hour:peakHour,person:peak.vn_aqi_q50>100?'alert':'walk'}));
+  set('adviceScene',sceneBlock(city,peak.vn_aqi_q50,advicePerson==='indoor'?'Ở trong nhà sẽ dễ chịu hơn':advicePerson==='mask'?'Ra ngoài nhớ đeo khẩu trang lọc bụi':'Có thể ra ngoài, chọn giờ sạch hơn',`Dựa trên lúc bụi nhất trong một ngày tới`,{hour:peakHour,person:advicePerson}));
+  set('planScene',sceneBlock(city,Math.round(bw.avg),`Giờ đẹp để ra ngoài: ${fmtT(bw.start)}`,`Khoảng ${dur} giờ, mức ${levelOf(bw.avg)[1].toLowerCase()}`,{hour:new Date(bw.start).getHours(),person:'run'}));
+  set('explainScene',sceneBlock(city,c.vn_aqi,`Gió, mây và mưa đang vẽ nên bầu trời`,`${weatherWords(c)} · độ ẩm ${c.relative_humidity_2m}%`,{person:'walk'}));
+  set('chatScene',sceneBlock(city,c.vn_aqi,`Hỏi tôi về trời ở ${C().name}`,`Ví dụ: sáng mai chạy bộ được không?`,{person:'chat'}));
+  set('compareScene',`<div class="mini-scenes">${CITY_ORDER.map(k=>{
+      const cc=DATA.cities[k].current;
+      return `<button class="mini-scene" onclick="setCity('${k}');setPage('overview')" aria-label="Xem ${DATA.cities[k].name}">
+        ${sceneSVG(k,cc.vn_aqi,{person:cc.vn_aqi>100?'mask':'walk'})}
+        <div><b>${DATA.cities[k].name}</b> · ${cc.vn_aqi} · ${levelOf(cc.vn_aqi)[1]}<br><span class="muted">${weatherWords(cc)}</span></div></button>`;
+    }).join('')}</div>`);
+}
+
+/* ---------- điều hướng ---------- */
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
+function setPage(p){
+  page = p;
+  document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active', el.id==='page-'+p));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.page===p));
+  document.getElementById('aboutBtn').classList.toggle('active', p==='about');
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo({top:0});
+}
+function setCity(c){ city=c; renderAll(); }
+function setHorizon(h){
+  rangeHours=h;
+  document.querySelectorAll('.hbtn').forEach(b=>b.classList.toggle('active',+b.dataset.h===h));
+  renderForecast();
+}
+function buildSidebar(){
+  document.getElementById('cityTabs').innerHTML = CITY_ORDER.map(k=>{
+    const c=DATA.cities[k], lv=levelOf(c.current.vn_aqi);
+    return `<button class="city-tab ${k===city?'active':''}" role="tab" aria-selected="${k===city}" onclick="setCity('${k}')">
+      ${landmarkIcon(k)}<span class="dot" style="background:${lv[2]}"></span>${c.name}
+      <span class="aqi" style="color:${lv[2]}">${c.current.vn_aqi}</span></button>`;
+  }).join('');
+  document.getElementById('navList').innerHTML = PAGES.map(([id,label,path])=>
+    `<button class="nav-btn ${id===page?'active':''}" data-page="${id}" onclick="setPage('${id}')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>
+      ${label}</button>`).join('');
+}
+function renderAboutCompare(){
+  const rows=[
+    ['LSTM v4',15.61,15.69],['TFT v4',15.78,14.28],['LSTM vòng 2',16.94,16.88],
+    ['LSTM v3',17.07,16.43],['TFT v1',17.70,17.27],['TFT v2',17.71,16.49],
+    ['TFT v3',18.06,15.82],['iTransformer',18.50,18.62],['Persistence',19.52,17.92],
+    ['Seasonal naive',21.63,21.86],['ARIMA',26.37,24.51]
+  ];
+  const W=920,P=150,rowH=52,maxV=28,H=rows.length*rowH+14;
+  const bw=v=>v/maxV*(W-P-80);
+  document.getElementById('aboutCompare').innerHTML =
+    `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="So sánh MAE validation và test">
+      ${rows.map(([name,val,test],i)=>{const y=6+i*rowH;return `
+        <text x="${P-10}" y="${y+28}" text-anchor="end" fill="#f1f5f9" font-size="14">${name}</text>
+        <rect x="${P}" y="${y+2}" width="${bw(val)}" height="17" rx="4" fill="#38bdf8"/>
+        <text x="${P+bw(val)+7}" y="${y+16}" fill="#fff" font-size="12">${val.toFixed(2).replace('.',',')}</text>
+        <rect x="${P}" y="${y+24}" width="${bw(test)}" height="17" rx="4" fill="#4ade80"/>
+        <text x="${P+bw(test)+7}" y="${y+38}" fill="#fff" font-size="12">${test.toFixed(2).replace('.',',')}</text>`;}).join('')}
+    </svg>`;
+}
+
+function aboutBarChart(el, rows, opts={}){
+  const W=560,H=opts.height||300,P=opts.pad||52,B=42,T=18,maxV=opts.max||Math.max(...rows.flatMap(r=>r.values))*1.15;
+  const groupW=(W-P-12)/rows.length, bw=Math.min(34,(groupW-14)/rows[0].values.length);
+  const y=v=>T+(1-v/maxV)*(H-T-B);
+  const colors=opts.colors||['#38bdf8','#4ade80','#facc15'];
+  document.getElementById(el).innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label||'Biểu đồ cột'}">
+    ${[0,.25,.5,.75,1].map(f=>{const v=maxV*f;return `<line x1="${P}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="#2b3f66"/><text x="${P-7}" y="${y(v)+4}" text-anchor="end" fill="#9fb0c9" font-size="11">${v.toFixed(opts.decimals??0).replace('.',',')}</text>`}).join('')}
+    ${rows.map((r,i)=>{const gx=P+i*groupW+(groupW-bw*r.values.length)/2;return r.values.map((v,j)=>`<rect x="${gx+j*bw+1}" y="${y(v)}" width="${bw-2}" height="${H-B-y(v)}" rx="3" fill="${r.colors?r.colors[j]:colors[j]}"><title>${r.label}: ${String(v).replace('.',',')}</title></rect><text x="${gx+j*bw+bw/2}" y="${y(v)-5}" text-anchor="middle" fill="#fff" font-size="10">${v.toFixed(opts.valueDecimals??1).replace('.',',')}</text>`).join('')+`<text x="${P+i*groupW+groupW/2}" y="${H-18}" text-anchor="middle" fill="#f1f5f9" font-size="11">${r.label}</text>`}).join('')}
+  </svg>${opts.legend?`<div class="legend">${opts.legend.map((l,i)=>`<span><i style="background:${colors[i]}"></i>${l}</span>`).join('')}</div>`:''}`;
+}
+function aboutLineChart(el, series, opts={}){
+  const W=560,H=300,P=52,B=42,T=18,R=14;
+  const vals=series.flatMap(s=>s.points.map(p=>p[1])); let min=Math.min(...vals),max=Math.max(...vals); const pad=(max-min)*.18||1; min-=pad;max+=pad;
+  const maxX=Math.max(...series.flatMap(s=>s.points.map(p=>p[0])));
+  const x=v=>P+v/maxX*(W-P-R), y=v=>T+(1-(v-min)/(max-min))*(H-T-B);
+  document.getElementById(el).innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label||'Biểu đồ đường'}">
+    ${[0,.5,1].map(f=>{const v=min+(max-min)*f;return `<line x1="${P}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#2b3f66"/><text x="${P-7}" y="${y(v)+4}" text-anchor="end" fill="#9fb0c9" font-size="11">${v.toFixed(1).replace('.',',')}</text>`}).join('')}
+    ${series.map(s=>`<polyline points="${s.points.map(p=>x(p[0])+','+y(p[1])).join(' ')}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round"/>${s.points.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="${s.color}" stroke="#fff"><title>${s.name}: ${String(p[1]).replace('.',',')}</title></circle>`).join('')}`).join('')}
+    ${(opts.xLabels||[]).map(([v,l])=>`<text x="${x(v)}" y="${H-16}" text-anchor="middle" fill="#f1f5f9" font-size="11">${l}</text>`).join('')}
+    ${opts.mark?`<circle cx="${x(opts.mark[0])}" cy="${y(opts.mark[1])}" r="8" fill="none" stroke="#4ade80" stroke-width="3"/><text x="${x(opts.mark[0])+12}" y="${y(opts.mark[1])-10}" fill="#4ade80" font-size="12" font-weight="700">${opts.mark[2]}</text>`:''}
+  </svg><div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+}
+function aboutHBar(el, rows, color){
+  const W=560,rowH=34,H=rows.length*rowH+10,P=178,maxV=Math.max(...rows.map(r=>r[1]))*1.18;
+  document.getElementById(el).innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ mức quan trọng của biến">
+    ${rows.map(([name,v],i)=>{const y=5+i*rowH,w=v/maxV*(W-P-58);return `<text x="${P-8}" y="${y+20}" text-anchor="end" fill="#f1f5f9" font-size="12">${name}</text><rect x="${P}" y="${y+3}" width="${w}" height="19" rx="4" fill="${color}"><title>${name}: ${String(v).replace('.',',')}%</title></rect><text x="${P+w+7}" y="${y+18}" fill="#fff" font-size="11">${v.toFixed(2).replace('.',',')}%</text>`}).join('')}
+  </svg>`;
+}
+
+function aboutModelBars(el, rows, opts={}){
+  const W=560,rowH=42,H=rows.length*rowH+12,P=132,maxV=opts.max||Math.max(...rows.flatMap(r=>r.slice(1)))*1.16;
+  const bw=v=>v/maxV*(W-P-58);
+  document.getElementById(el).innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label||'So sánh mô hình'}">
+    ${opts.target?`<line x1="${P+bw(opts.target)}" x2="${P+bw(opts.target)}" y1="2" y2="${H-8}" stroke="#f87171" stroke-dasharray="5 4"/><text x="${P+bw(opts.target)+4}" y="14" fill="#fca5a5" font-size="11">chỉ tiêu ${String(opts.target).replace('.',',')}</text>`:''}
+    ${rows.map(([name,hn,hcm],i)=>{const y=5+i*rowH;return `<text x="${P-8}" y="${y+24}" text-anchor="end" fill="#f1f5f9" font-size="12">${name}</text>
+      <rect x="${P}" y="${y+2}" width="${bw(hn)}" height="15" rx="3" fill="#38bdf8"><title>${name} Hà Nội: ${String(hn).replace('.',',')}</title></rect><text x="${P+bw(hn)+6}" y="${y+14}" fill="#fff" font-size="11">${hn.toFixed(2).replace('.',',')}</text>
+      <rect x="${P}" y="${y+20}" width="${bw(hcm)}" height="15" rx="3" fill="#4ade80"><title>${name} TP.HCM: ${String(hcm).replace('.',',')}</title></rect><text x="${P+bw(hcm)+6}" y="${y+32}" fill="#fff" font-size="11">${hcm.toFixed(2).replace('.',',')}</text>`}).join('')}
+  </svg><div class="legend"><span><i style="background:#38bdf8"></i>Hà Nội</span><span><i style="background:#4ade80"></i>TP.HCM</span></div>`;
+}
+function renderAboutCharts(){
+
+  aboutModelBars('aboutPmMaeModels',[
+    ['LSTM v4',14.786,7.776],['TFT v4',15.291,8.521],['LSTM vòng 2',16.620,8.549],
+    ['LSTM v3',16.757,8.075],['Persistence',17.562,8.421],['TFT v2',17.730,8.714],
+    ['TFT v3',18.044,7.975],['iTransformer',18.294,7.889],['TFT v1',18.540,8.406],
+    ['ARIMA',22.883,10.508],['Seasonal naive',26.048,11.212]
+  ],{max:30,target:15,label:'PM2.5 MAE 24 giờ theo mô hình'});
+  aboutModelBars('aboutPmMapeModels',[
+    ['LSTM v4',36.594,28.278],['LSTM vòng 2',39.533,32.692],['LSTM v3',39.817,28.768],
+    ['TFT v4',40.658,31.684],['ARIMA',41.008,32.140],['TFT v3',42.699,30.302],
+    ['iTransformer',44.260,27.592],['Persistence',45.994,31.147],['TFT v1',47.854,30.579],
+    ['TFT v2',48.182,35.711],['Seasonal naive',70.196,43.726]
+  ],{max:78,target:12,label:'PM2.5 MAPE 24 giờ theo mô hình'});
+  aboutBarChart('aboutOptuna',[29.13,26.98,25.56,30.07,26.78,30.03,30.75,27.41].map((v,i)=>({label:'Trial '+i,values:[v],colors:[i===2?'#4ade80':'#38bdf8']})),{max:34,decimals:0,valueDecimals:2,label:'Val loss của 8 trial Optuna'});
+  aboutLineChart('aboutHistory',[
+    {name:'val_loss',color:'#38bdf8',points:[[0,27.399],[1,31.584],[2,28.538],[3,30.906]]},
+    {name:'train_loss (ghi tới epoch 2)',color:'#fb923c',points:[[0,24.756],[1,20.549],[2,19.357]]}
+  ],{label:'Loss TFT final theo epoch',xLabels:[[0,'Epoch 0'],[1,'1'],[2,'2'],[3,'3 · dừng']],mark:[0,27.399,'best epoch 0']});
+  aboutLineChart('aboutHorizon',[
+    {name:'TFT · Hà Nội',color:'#38bdf8',points:[[0,15.291],[1,15.456],[2,15.609]]},
+    {name:'LSTM · Hà Nội',color:'#fb923c',points:[[0,14.786],[1,15.588],[2,16.173]]},
+    {name:'TFT · TP.HCM',color:'#4ade80',points:[[0,8.521],[1,8.667],[2,8.733]]},
+    {name:'LSTM · TP.HCM',color:'#facc15',points:[[0,7.776],[1,8.224],[2,8.468]]}
+  ],{label:'PM2.5 MAE theo tầm dự báo',xLabels:[[0,'24 giờ'],[1,'48 giờ'],[2,'72 giờ']]});
+  aboutBarChart('aboutVnAqi',[
+    {label:'Đúng mức',values:[59.34,61.25]},{label:'Bắt ≥101',values:[52.51,39.27]},{label:'Bắt ≥151',values:[22.64,4.95]}
+  ],{max:70,decimals:0,valueDecimals:1,legend:['TFT v4','LSTM v4'],label:'VN_AQI đúng mức và recall cảnh báo'});
+  aboutHBar('aboutImportanceEncoder',[['day_of_week',14.99],['pm2_5',14.21],['ozone',10.81],['wind_gusts_10m',7.16],['relative_time_idx',4.94],['pm10',4.17],['dew_point_2m',2.72],['is_weekend',2.36]],'#38bdf8');
+  aboutHBar('aboutImportanceDecoder',[['fc_wind_dir_cos',11.10],['hour_sin',10.22],['hour_cos',9.59],['time_idx',8.85],['fc_wind_speed_10m',6.91],['fc_wind_dir_sin',6.88],['fc_cloud_cover',5.70],['fc_relative_humidity_2m',5.64]],'#4ade80');
+  const att=[[143,1.259],[144,1.312],[145,1.287],[146,1.225],[162,1.172],[163,1.258],[164,1.369],[165,1.501],[166,1.663],[167,1.796]];
+  aboutBarChart('aboutAttention',att.map(([pos,v])=>({label:String(pos),values:[v],colors:[pos>=162?'#f472b6':'#facc15']})),{max:2,decimals:1,valueDecimals:2,height:270,pad:42,label:'Mười vị trí attention cao nhất trong encoder'});
+}
+
+function renderAll(){
+  buildSidebar();
+  document.getElementById('modelBanner').innerHTML = DATA.model_status==='TFT'
+    ? '<div class="warn">Đây là dự báo tính từ số liệu cuối ngày 24/12/2026, chưa phải trời lúc bạn đang xem. Dự báo còn sai số, nhất là khi nhìn xa; hãy xem khoảng có thể dao động trên biểu đồ thay vì tin chắc một con số.</div>'
+    : '<div class="warn">Bản xem thử: đường dự báo tạm lấy theo nhịp thường gặp trong tuần.</div>';
+  renderScenes();
+  renderOverview(); renderForecast(); renderAlerts(); renderAdvice();
+  renderPlan(); renderCompare(); renderExplain(); renderAboutCompare(); renderAboutCharts();
+}
+
+/* ---------- 1. Tổng quan ---------- */
+function gaugeSVG(aqi){
+  const lv=levelOf(aqi), frac=Math.min(aqi,300)/300, ang=Math.PI*(1-frac);
+  const cx=150, cy=140, r=110;
+  const x=cx+r*Math.cos(ang), y=cy-r*Math.sin(ang);
+  const arcs=[[0,50,'#00e400'],[50,100,'#ffff00'],[100,150,'#ff7e00'],[150,200,'#ff0000'],[200,300,'#8f3f97']]
+    .map(([a,b,col])=>{
+      const a1=Math.PI*(1-a/300), a2=Math.PI*(1-b/300);
+      return `<path d="M ${cx+r*Math.cos(a1)} ${cy-r*Math.sin(a1)} A ${r} ${r} 0 0 1 ${cx+r*Math.cos(a2)} ${cy-r*Math.sin(a2)}" fill="none" stroke="${col}" stroke-width="20"/>`;
+    }).join('');
+  return `<svg class="chart" viewBox="0 0 300 175" role="img" aria-label="Đồng hồ chỉ số chất lượng không khí ${aqi}">
+    ${arcs}
+    <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="8" fill="#fff"/>
+    <text x="${cx}" y="${cy+32}" text-anchor="middle" fill="${lv[2]}" font-size="30" font-weight="800">${aqi}</text>
+    <text x="34" y="168" fill="#9fb0c9" font-size="12">0 trong lành</text>
+    <text x="238" y="168" fill="#9fb0c9" font-size="12">300 bẩn</text></svg>`;
+}
+function renderOverview(){
+  const c=C().current, lv=levelOf(c.vn_aqi);
+  document.getElementById('ovTitle').textContent = 'Hôm nay ở ' + C().name + ' thế nào?';
+  document.getElementById('overview').innerHTML = `
+    <div class="row" style="align-items:center;gap:20px">
+      <div style="flex:1 1 280px;max-width:380px">${gaugeSVG(c.vn_aqi)}</div>
+      <div style="flex:1 1 240px">
+        <span class="badge" style="background:${lv[2]}">Mức ${lv[1]}</span>
+        <p style="line-height:1.6">${lv[3]}</p>
+        <p class="muted">Thứ đang cao nhất: <b>${POLLUTANT_NAME[c.dominant]||c.dominant}</b><br>
+        Số liệu lúc: ${fmtT(C().updated_at.replace(' ','T'))}</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="stat"><span class="muted">Nhiệt độ</span><b>${c.temperature_2m}°C</b></div>
+      <div class="stat"><span class="muted">Độ ẩm</span><b>${c.relative_humidity_2m}%</b></div>
+      <div class="stat"><span class="muted">Gió</span><b>${c.wind_speed_10m} km/h</b></div>
+      <div class="stat"><span class="muted">Mưa trong giờ qua</span><b>${c.precipitation} mm</b></div>
+    </div>`;
+  const pos=Math.min(c.vn_aqi,300)/300*100;
+  document.getElementById('aqiScale').innerHTML =
+    `<div class="scale-marker"><span style="left:${pos}%">▼</span></div>
+     <div class="scale">${LEVELS.slice(0,5).map(l=>`<div style="background:${l[2]}">${l[1]}</div>`).join('')}</div>
+     <div class="strip-labels"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span></div>`;
+  const rows=[['pm2_5',c.pm2_5,150],['pm10',c.pm10,250],['ozone',c.ozone,300]];
+  document.getElementById('pollutantBars').innerHTML = rows.map(([k,v,max])=>{
+    const w=Math.min(v/max*100,100), main=c.dominant===k;
+    return `<div style="margin:10px 0">
+      <div class="row" style="justify-content:space-between"><span>${POLLUTANT_NAME[k]}${main?' — cao nhất':''}</span><b>${v} µg/m³</b></div>
+      <div style="height:14px;background:#0b1220;border-radius:7px;overflow:hidden">
+        <div style="height:100%;width:${w}%;background:${main?'#ff7e00':'#38bdf8'};border-radius:7px"></div></div></div>`;
+  }).join('');
+}
+
+/* ---------- 2. Dự báo ---------- */
+function renderForecast(){
+  const f=F(), W=920,H=280,P=34;
+  const maxY=Math.max(160,...f.map(d=>d.vn_aqi_q90))*1.08;
+  const x=i=>P+i*(W-2*P)/Math.max(f.length-1,1), y=v=>H-P-(v/maxY)*(H-2*P);
+  const bands=[[0,50,'#00e400'],[50,100,'#ffff00'],[100,150,'#ff7e00'],[150,200,'#ff0000'],[200,300,'#8f3f97']]
+    .filter(([a])=>a<maxY).map(([a,b,col])=>{
+      const top=y(Math.min(b,maxY)), bot=y(a);
+      return `<rect x="${P}" y="${top}" width="${W-2*P}" height="${bot-top}" fill="${col}" opacity="0.10"/>
+              <text x="${W-P-4}" y="${top+13}" text-anchor="end" fill="#9fb0c9" font-size="11">${b}</text>`;
+    }).join('');
+  const band=f.map((d,i)=>`${x(i)},${y(d.vn_aqi_q90)}`).join(' ')+' '+
+             f.map((d,i)=>`${x(f.length-1-i)},${y(f[f.length-1-i].vn_aqi_q10)}`).join(' ');
+  const line=f.map((d,i)=>`${x(i)},${y(d.vn_aqi_q50)}`).join(' ');
+  const peak=peakOf(f), best=bestOf(f), pi=f.indexOf(peak), bi=f.indexOf(best);
+  const dayTicks=f.map((d,i)=>i).filter(i=>new Date(f[i].timestamp).getHours()===0)
+    .map(i=>`<line x1="${x(i)}" x2="${x(i)}" y1="${P}" y2="${H-P}" stroke="#2b3f66"/>
+             <text x="${x(i)+3}" y="${H-10}" fill="#9fb0c9" font-size="11">${fmtD(f[i].timestamp)}</text>`).join('');
+  document.getElementById('forecastChart').innerHTML =
+    `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ trời sạch bẩn sắp tới ở ${C().name}">
+      ${bands}${dayTicks}
+      <polygon points="${band}" fill="#38bdf8" opacity="0.20"/>
+      <polyline points="${line}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+      <circle cx="${x(pi)}" cy="${y(peak.vn_aqi_q50)}" r="5" fill="#ff0000" stroke="#fff"/>
+      <text x="${x(pi)}" y="${y(peak.vn_aqi_q50)-10}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">bụi nhất ${peak.vn_aqi_q50}</text>
+      <circle cx="${x(bi)}" cy="${y(best.vn_aqi_q50)}" r="5" fill="#00e400" stroke="#fff"/>
+      <text x="${x(bi)}" y="${y(best.vn_aqi_q50)+18}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">sạch nhất ${best.vn_aqi_q50}</text>
+    </svg>`;
+  document.getElementById('forecastSummary').innerHTML =
+    `Lúc bụi nhất: <b>${peak.vn_aqi_q50}</b> (${levelOf(peak.vn_aqi_q50)[1].toLowerCase()}) vào ${fmtT(peak.timestamp)}, chủ yếu do ${POLLUTANT_NAME[peak.dominant_pollutant]}. Lúc sạch nhất: <b>${best.vn_aqi_q50}</b> vào ${fmtT(best.timestamp)}.`;
+  const all=C().forecast;
+  document.getElementById('forecastStrip').innerHTML = [0,1,2].map(day=>{
+    const cells=all.slice(day*24,day*24+24);
+    return `<div class="muted" style="margin-top:8px">${fmtD(cells[0].timestamp)}</div>
+      <div class="strip">${cells.map(d=>`<div title="${fmtT(d.timestamp)} — chỉ số ${d.vn_aqi_q50}, ${levelOf(d.vn_aqi_q50)[1]}" style="background:${levelOf(d.vn_aqi_q50)[2]}"></div>`).join('')}</div>
+      <div class="strip-labels"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>`;
+  }).join('');
+}
+
+/* ---------- 3. Cảnh báo ---------- */
+function alertEvents(){
+  const th=+document.getElementById('alertLevel').value, f=C().forecast;
+  const events=[]; let inAlert=false;
+  f.forEach(d=>{ if(d.vn_aqi_q50>=th && !inAlert){events.push(d); inAlert=true;} if(d.vn_aqi_q50<th) inAlert=false; });
+  return {th,events};
+}
+function renderAlerts(){
+  const {th,events}=alertEvents();
+  const peak=peakOf(C().forecast.slice(0,24));
+  document.getElementById('alerts').innerHTML =
+    `<p>Một ngày tới ở ${C().name}, lúc bụi nhất khoảng <b>${peak.vn_aqi_q50}</b> (${levelOf(peak.vn_aqi_q50)[1].toLowerCase()}) vào ${fmtT(peak.timestamp)}.</p>` +
+    (events.length
+      ? `<p>Trời có thể chạm mức cần chú ý từ:</p><ul>${events.map(d=>`<li>${fmtT(d.timestamp)} — chỉ số ${d.vn_aqi_q50}, chủ yếu do ${POLLUTANT_NAME[d.dominant_pollutant]}</li>`).join('')}</ul>`
+      : `<p>Trong 3 ngày tới, dự báo chưa thấy lúc nào chạm mức bạn chọn. Trời vẫn có thể đổi, nên xem thêm khoảng có thể dao động ở trang Dự báo 3 ngày.</p>`);
+  const f=C().forecast.slice(0,24), W=920,H=220,P=30;
+  const maxY=Math.max(th*1.2,...f.map(d=>d.vn_aqi_q50))*1.1;
+  const bw=(W-2*P)/24, y=v=>H-P-(v/maxY)*(H-2*P);
+  document.getElementById('alertBars').innerHTML =
+    `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trời sạch bẩn trong một ngày tới">
+      ${f.map((d,i)=>`<rect x="${P+i*bw+2}" y="${y(d.vn_aqi_q50)}" width="${bw-4}" height="${H-P-y(d.vn_aqi_q50)}" rx="3" fill="${levelOf(d.vn_aqi_q50)[2]}"><title>${fmtT(d.timestamp)} — AQI ${d.vn_aqi_q50}</title></rect>`).join('')}
+      <line x1="${P}" x2="${W-P}" y1="${y(th)}" y2="${y(th)}" stroke="#fff" stroke-dasharray="6 4"/>
+      <text x="${W-P-4}" y="${y(th)-6}" text-anchor="end" fill="#fff" font-size="12">mức cần chú ý</text>
+      ${[0,6,12,18,23].map(i=>`<text x="${P+i*bw+bw/2}" y="${H-8}" text-anchor="middle" fill="#9fb0c9" font-size="11">${new Date(f[i].timestamp).getHours()}h</text>`).join('')}
+    </svg>`;
+}
+function enableNotify(){
+  if(!('Notification' in window)){ alert('Trình duyệt này chưa nhắc được giúp bạn.'); return; }
+  Notification.requestPermission().then(p=>{
+    if(p==='granted'){ const {events}=alertEvents();
+      new Notification('Trời sắp bụi hơn',{body: events.length?`${C().name}: từ ${fmtT(events[0].timestamp)} trời có thể chạm mức cần chú ý.`:`${C().name}: 3 ngày tới chưa thấy lúc nào chạm mức bạn chọn.`});
+    } else alert('Bạn chưa cho phép trình duyệt nhắc.');
+  });
+}
+
+/* ---------- 4. Khuyến nghị ---------- */
+function adviceFor(aqi, profile){
+  const base = aqi<=50 ? ['Hoạt động ngoài trời bình thường.']
+    : aqi<=100 ? ['Ai dễ khó thở nên bớt vận động mạnh ngoài trời lâu.']
+    : aqi<=150 ? ['Ra đường nhớ đeo khẩu trang lọc bụi.','Bớt tập nặng ngoài trời, tập trong nhà sẽ dễ chịu hơn.','Đóng cửa sổ, có máy lọc không khí thì bật lên.']
+    : aqi<=200 ? ['Ở trong nhà càng nhiều càng tốt.','Nếu phải ra ngoài, đeo khẩu trang lọc bụi thật khít.','Trẻ em, người lớn tuổi và người dễ khó thở nên ở trong nhà.']
+    : ['Ở trong nhà, đóng kín cửa và bật máy lọc nếu có.','Chỉ ra ngoài khi thật cần, nhớ khẩu trang lọc bụi.'];
+  if(profile==='sensitive' && aqi>100) base.push('Dời hoạt động của trẻ em và người lớn tuổi vào trong nhà.');
+  if(profile==='athlete' && aqi>100) base.push('Tập trong nhà, hoặc chờ giờ sạch nhất ở trang Chọn giờ ra ngoài.');
+  if(profile==='worker' && aqi>100) base.push('Nghỉ giữa ca trong nhà để bớt hít bụi liên tục.');
+  return base;
+}
+function renderAdvice(){
+  const profile=document.getElementById('profile').value;
+  const peak=peakOf(C().forecast.slice(0,24));
+  document.getElementById('advice').innerHTML =
+    `<p>Lúc bụi nhất trong một ngày tới ở ${C().name}: <b>${peak.vn_aqi_q50}</b> (${levelOf(peak.vn_aqi_q50)[1].toLowerCase()}) vào ${fmtT(peak.timestamp)}.</p>
+     <ul>${adviceFor(peak.vn_aqi_q50,profile).map(s=>`<li>${s}</li>`).join('')}</ul>
+     <p class="muted">Gợi ý phòng tránh hằng ngày, không thay lời khuyên của bác sĩ.</p>`;
+  document.getElementById('levelCards').innerHTML =
+    `<div class="levels">${LEVELS.map(l=>
+      `<div class="level-card ${levelOf(peak.vn_aqi_q50)[1]===l[1]?'on':''}" style="background:${l[2]}">
+        <b>${l[1]}</b><span>Chỉ số tới ${l[0]}</span><span>${l[3]}</span></div>`).join('')}</div>
+     <p class="muted">Thẻ sáng rõ là mức bụi nhất dự báo trong một ngày tới ở ${C().name}.</p>`;
+}
+
+/* ---------- 5. Lập kế hoạch ---------- */
+function bestWindow(cityKey, dur){
+  const f=DATA.cities[cityKey].forecast; let best=null;
+  for(let i=0;i+dur<=f.length;i++){
+    const avg=f.slice(i,i+dur).reduce((s,d)=>s+d.vn_aqi_q50,0)/dur;
+    if(!best||avg<best.avg) best={avg,start:f[i].timestamp,idx:i};
+  }
+  return best;
+}
+function renderPlan(){
+  const dur=+document.getElementById('duration').value;
+  const mine=bestWindow(city,dur);
+  const others=CITY_ORDER.filter(k=>k!==city).map(k=>({k,...bestWindow(k,dur)}));
+  document.getElementById('plan').innerHTML =
+    `<p>Khoảng ${dur} giờ trong lành nhất ở ${C().name} bắt đầu <b>${fmtT(mine.start)}</b>, chỉ số trung bình khoảng <b>${Math.round(mine.avg)}</b> (${levelOf(mine.avg)[1].toLowerCase()}).</p>
+     <p class="muted">Nếu bạn đi nơi khác: ${others.map(o=>`${DATA.cities[o.k].name} đẹp nhất từ ${fmtT(o.start)} (chỉ số khoảng ${Math.round(o.avg)})`).join('; ')}.</p>`;
+  const f=C().forecast;
+  document.getElementById('planHeat').innerHTML =
+    `<div class="heat">` + [0,1,2].map(day=>{
+      const cells=f.slice(day*24,day*24+24);
+      return `<div class="dlabel">${fmtD(cells[0].timestamp)}</div>` + cells.map((d,i)=>{
+        const idx=day*24+i, inBest=idx>=mine.idx && idx<mine.idx+dur;
+        return `<div class="cell ${inBest?'best':''}" title="${fmtT(d.timestamp)} — AQI ${d.vn_aqi_q50}" style="background:${levelOf(d.vn_aqi_q50)[2]}"></div>`;
+      }).join('');
+    }).join('') + `</div>
+    <div class="strip-labels" style="margin-left:66px"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>`;
+}
+
+/* ---------- 6. So sánh 5 thành phố ---------- */
+function barChart(rows){
+  const W=920,rowH=44,P=150,maxV=Math.max(160,...rows.map(r=>r.value))*1.08;
+  const H=rows.length*rowH+16;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">
+    ${[50,100,150].map(v=>{const x=P+v/maxV*(W-P-70);
+      return `<line x1="${x}" x2="${x}" y1="4" y2="${H-8}" stroke="#2b3f66" stroke-dasharray="4 4"/>
+              <text x="${x}" y="${H-0}" text-anchor="middle" fill="#9fb0c9" font-size="10"></text>`;}).join('')}
+    ${rows.map((r,i)=>{const y=8+i*rowH, w=r.value/maxV*(W-P-70), lv=levelOf(r.value);
+      return `<g onclick="setCity('${r.key}');setPage('overview')" style="cursor:pointer">
+        <text x="${P-10}" y="${y+24}" text-anchor="end" fill="#f1f5f9" font-size="14">${r.name}</text>
+        <rect x="${P}" y="${y+4}" width="${Math.max(w,4)}" height="26" rx="6" fill="${lv[2]}"/>
+        <text x="${P+w+8}" y="${y+23}" fill="#fff" font-size="14" font-weight="700">${r.value} · ${lv[1]}</text></g>`;}).join('')}
+  </svg>`;
+}
+function renderCompare(){
+  const now=CITY_ORDER.map(k=>({key:k,name:DATA.cities[k].name,value:DATA.cities[k].current.vn_aqi}))
+    .sort((a,b)=>a.value-b.value);
+  const peaks=CITY_ORDER.map(k=>({key:k,name:DATA.cities[k].name,value:peakOf(DATA.cities[k].forecast).vn_aqi_q50}))
+    .sort((a,b)=>a.value-b.value);
+  document.getElementById('compareNow').innerHTML = barChart(now) +
+    `<p class="muted">Trong lành nhất lúc này: <b>${now[0].name}</b> (${now[0].value}). Bụi nhất: <b>${now[now.length-1].name}</b> (${now[now.length-1].value}).</p>`;
+  document.getElementById('comparePeak').innerHTML = barChart(peaks) +
+    `<p class="muted">Nơi sắp bụi nhất: <b>${peaks[peaks.length-1].name}</b> (${peaks[peaks.length-1].value}).</p>`;
+  document.getElementById('compareTable').innerHTML =
+    `<table><thead><tr><th>Thành phố</th><th>Lúc này</th><th>Thứ cao nhất</th><th>Bụi nhất 3 ngày tới</th><th>Sạch nhất 3 ngày tới</th></tr></thead>
+     <tbody>${CITY_ORDER.map(k=>{const c=DATA.cities[k],p=peakOf(c.forecast),b=bestOf(c.forecast);
+       return `<tr class="clickable" onclick="setCity('${k}');setPage('overview')">
+         <td><b>${c.name}</b></td>
+         <td><span class="badge" style="background:${levelOf(c.current.vn_aqi)[2]}">${c.current.vn_aqi} · ${c.current.level}</span></td>
+         <td>${POLLUTANT_NAME[c.current.dominant]||c.current.dominant}</td>
+         <td>${p.vn_aqi_q50} (${fmtT(p.timestamp)})</td>
+         <td>${b.vn_aqi_q50} (${fmtT(b.timestamp)})</td></tr>`;}).join('')}
+     </tbody></table>`;
+}
+
+/* ---------- 7. Giải thích ---------- */
+const ICONS = {
+  wind:'<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"><path d="M6 18h22a6 6 0 1 0-6-6M4 26h30a6 6 0 1 1-6 6M8 34h14"/></svg>',
+  rain:'<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"><path d="M14 26a9 9 0 1 1 3-17 11 11 0 0 1 20 4 7 7 0 0 1-2 13z"/><path d="M15 33l-2 6M25 33l-2 6M35 33l-2 6"/></svg>',
+  sun:'<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="8"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10 10l3.5 3.5M34.5 34.5L38 38M38 10l-3.5 3.5M13.5 34.5L10 38"/></svg>',
+  drop:'<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round"><path d="M24 5C24 5 11 21 11 30a13 13 0 0 0 26 0C37 21 24 5 24 5z"/><path d="M18 31a6 6 0 0 0 5 6" stroke-linecap="round"/></svg>'
+};
+function renderExplain(){
+  const c=C().current, peak=peakOf(C().forecast);
+  const factors=[];
+  if(c.wind_speed_10m<8) factors.push(`gió yếu (${c.wind_speed_10m} km/h) nên bụi khó bay đi`);
+  if(c.wind_speed_10m>=15) factors.push(`gió khá mạnh (${c.wind_speed_10m} km/h) giúp thổi bụi loãng ra`);
+  if(c.relative_humidity_2m>=80) factors.push(`trời ẩm (${c.relative_humidity_2m}%) làm bụi mịn hút nước và dễ thành sương mù`);
+  if(c.precipitation>0) factors.push(`có mưa (${c.precipitation} mm) giúp rửa bớt bụi`);
+  if(c.shortwave_radiation>400) factors.push(`nắng mạnh giúp tạo thêm khí ozone vào buổi chiều`);
+  if(c.nitrogen_dioxide>=30) factors.push(`khói xe và khói đốt nhiên liệu đang khá nhiều`);
+  if(!factors.length) factors.push('thời tiết lúc này khá bình thường, không có gì quá khác lạ');
+  document.getElementById('explain').innerHTML =
+    `<p>Thứ đang cao nhất ở ${C().name} là <b>${POLLUTANT_NAME[c.dominant]||c.dominant}</b>.
+     Trong 3 ngày tới, lúc bụi nhất khoảng <b>${peak.vn_aqi_q50}</b> vào ${fmtT(peak.timestamp)}, chủ yếu do ${POLLUTANT_NAME[peak.dominant_pollutant]}.</p>
+     <p>Lý do dễ thấy nhất: ${factors.join('; ')}.</p>
+     <p class="muted">Nhìn càng xa càng khó đoán chắc: ngày mai dễ đoán hơn hai, ba ngày nữa. Vùng mờ trên biểu đồ cho thấy trời có thể lệch tới đâu.</p>`;
+  const cards=[
+    [ICONS.wind,'Gió thổi bụi đi',`Hiện tại ${c.wind_speed_10m} km/h. Gió mạnh thổi bụi loãng ra, trời trong nhanh. Lặng gió thì bụi đọng gần mặt đất, nhất là sáng sớm mùa lạnh.`],
+    [ICONS.rain,'Mưa rửa trời',`Giờ qua mưa ${c.precipitation} mm. Mưa cuốn bụi xuống đất nên sau mưa trời thường trong hơn rõ rệt.`],
+    [ICONS.sun,'Nắng tạo khí ozone',`Nắng mạnh giúp khói xe biến thành khí ozone, nên chất này hay cao nhất vào đầu giờ chiều.`],
+    [ICONS.drop,'Trời ẩm, bụi hút nước',`Hiện tại ${c.relative_humidity_2m}%. Trời ẩm làm bụi mịn hút nước, phình to hơn và lơ lửng lâu hơn trong sương.`]
+  ];
+  document.getElementById('weatherFactors').innerHTML =
+    `<div class="factors">${cards.map(([icon,t,p])=>`<div class="factor">${icon}<b>${t}</b><p>${p}</p></div>`).join('')}</div>`;
+  const counts={pm2_5:0,pm10:0,ozone:0};
+  C().forecast.forEach(d=>counts[d.dominant_pollutant]++);
+  const maxC=Math.max(...Object.values(counts),1);
+  document.getElementById('mainPollutantChart').innerHTML = Object.keys(counts).map(k=>
+    `<div style="margin:10px 0">
+      <div class="row" style="justify-content:space-between"><span>${POLLUTANT_NAME[k]}</span><b>${counts[k]} giờ trong 3 ngày</b></div>
+      <div style="height:14px;background:#0b1220;border-radius:7px;overflow:hidden">
+        <div style="height:100%;width:${counts[k]/maxC*100}%;background:#38bdf8;border-radius:7px"></div></div></div>`).join('');
+}
+
+/* ---------- 8. Hỏi đáp: tra quá khứ mọi dữ liệu, dự đoán chỉ chất lượng không khí ---------- */
+// Cột history_daily khớp build_history_daily() trong src/main.py
+const HIST = {hours:0,aqiMean:1,aqiMax:2,pm25:3,pm10:4,ozone:5,no2:6,so2:7,co:8,
+  dust:9,aod:10,uvMax:11,tempMean:12,tempMin:13,tempMax:14,humidity:15,dew:16,
+  pressure:17,cloud:18,windMean:19,windMax:20,windDir:21,gustMax:22,rain:23,
+  radiation:24,dominant:25};
+const DOMINANT_NAMES = ['bụi mịn PM2.5','bụi PM10','khí ozone','khí NO2','khí SO2','khí CO'];
+const noAccent = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const num = (v,d=1) => Number(v).toLocaleString('vi-VN',{maximumFractionDigits:d});
+const DAY_MS = 86400000;
+const dUTC = (y,m,d) => Date.UTC(y,m-1,d);
+const fmtDate = ms => { const d=new Date(ms); return `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`; };
+function parseYMD(s){ const [y,m,d]=s.split('-').map(Number); return dUTC(y,m,d); }
+function validDate(y,m,d){ const t=dUTC(y,m,d), x=new Date(t);
+  return x.getUTCFullYear()===y && x.getUTCMonth()===m-1 && x.getUTCDate()===d ? t : null; }
+function detectCity(n){
+  if(/ha noi/.test(n)) return 'HaNoi';
+  if(/ho chi minh|tp\.?hcm|sai gon/.test(n)) return 'HoChiMinh';
+  if(/da nang/.test(n)) return 'DaNang';
+  if(/hai phong/.test(n)) return 'HaiPhong';
+  if(/can tho/.test(n)) return 'CanTho';
+  return city;
+}
+function histBounds(key){ const h=DATA.cities[key].history_daily;
+  return {start:parseYMD(h.start), end:parseYMD(h.end)}; }
+function parsePeriod(n, origin){
+  const o=new Date(origin), oy=o.getUTCFullYear(), om=o.getUTCMonth()+1;
+  const dates=[];
+  for(const m of n.matchAll(/(\d{4})-(\d{1,2})-(\d{1,2})/g)){
+    const t=validDate(+m[1],+m[2],+m[3]); if(t!==null) dates.push(t); }
+  if(!dates.length) for(const m of n.matchAll(/(\d{1,2})[\/](\d{1,2})[\/](\d{4})/g)){
+    const t=validDate(+m[3],+m[2],+m[1]); if(t!==null) dates.push(t); }
+  const dm=n.match(/ngay (\d{1,2}) thang (\d{1,2})(?: nam (\d{4}))?/);
+  if(dm && !dates.length){ let y=dm[3]?+dm[3]:oy;
+    let t=validDate(y,+dm[2],+dm[1]);
+    if(t!==null && !dm[3] && t>origin) t=validDate(y-1,+dm[2],+dm[1]);
+    if(t!==null) dates.push(t); }
+  if(dates.length>=2) return {start:Math.min(...dates),end:Math.max(...dates),
+    label:`từ ${fmtDate(Math.min(...dates))} đến ${fmtDate(Math.max(...dates))}`};
+  if(dates.length===1) return {start:dates[0],end:dates[0],label:`ngày ${fmtDate(dates[0])}`};
+  let m=n.match(/thang (\d{1,2})(?: nam |[\/-])(\d{4})/);
+  if(m){ const y=+m[2], mo=+m[1];
+    if(mo>=1&&mo<=12) return {start:dUTC(y,mo,1),end:dUTC(y,mo+1,0),label:`tháng ${mo}/${y}`}; }
+  m=n.match(/(?:nam |^|\s)(20\d{2})(?:\s|$)/);
+  if(m && (/nam/.test(n)||/the nao|lich su|qua khu|bui|mua|nhiet|gio|am|aqi|pm|ozone/.test(n))){
+    const y=+m[1]; return {start:dUTC(y,1,1),end:dUTC(y,12,31),label:`năm ${y}`}; }
+  m=n.match(/thang (\d{1,2})(?!\d)/);
+  if(m){ const mo=+m[1]; if(mo>=1&&mo<=12){ const y=mo>om?oy-1:oy;
+    return {start:dUTC(y,mo,1),end:dUTC(y,mo+1,0),label:`tháng ${mo}/${y}`}; } }
+  if(/hom kia/.test(n)) return {start:origin-2*DAY_MS,end:origin-2*DAY_MS,label:`hôm kia (${fmtDate(origin-2*DAY_MS)})`};
+  if(/hom qua/.test(n)) return {start:origin-DAY_MS,end:origin-DAY_MS,label:`hôm qua (${fmtDate(origin-DAY_MS)})`};
+  if(/hom nay/.test(n)) return {start:origin,end:origin,label:`hôm nay (${fmtDate(origin)})`};
+  m=n.match(/(\d{1,3}) ngay (?:qua|truoc|gan day)/);
+  if(m){ const k=Math.min(+m[1],3650);
+    return {start:origin-(k-1)*DAY_MS,end:origin,label:`${k} ngày gần nhất đến ${fmtDate(origin)}`}; }
+  if(/tuan truoc/.test(n)) return {start:origin-7*DAY_MS,end:origin-DAY_MS,
+    label:`7 ngày trước đó (${fmtDate(origin-7*DAY_MS)}–${fmtDate(origin-DAY_MS)})`};
+  if(/tuan nay/.test(n)){ const dow=(o.getUTCDay()+6)%7;
+    return {start:origin-dow*DAY_MS,end:origin,label:`tuần này đến ${fmtDate(origin)}`}; }
+  if(/thang truoc/.test(n)) return {start:dUTC(oy,om-1,1),end:dUTC(oy,om,0),
+    label:`tháng ${om===1?12:om-1}/${om===1?oy-1:oy}`};
+  if(/thang nay/.test(n)) return {start:dUTC(oy,om,1),end:origin,label:`tháng ${om}/${oy} đến ${fmtDate(origin)}`};
+  if(/nam truoc/.test(n)) return {start:dUTC(oy-1,1,1),end:dUTC(oy-1,12,31),label:`năm ${oy-1}`};
+  if(/nam nay/.test(n)) return {start:dUTC(oy,1,1),end:origin,label:`năm ${oy} đến ${fmtDate(origin)}`};
+  if(/qua khu|lich su|truoc day|toan bo du lieu|tat ca du lieu/.test(n))
+    return {start:-Infinity,end:origin,label:'toàn bộ lịch sử dữ liệu',all:true};
+  return null;
+}
+function histRows(key,start,end){
+  const h=DATA.cities[key].history_daily, b=histBounds(key);
+  const s=Math.max(start,b.start), e=Math.min(end,b.end);
+  if(e<s) return {rows:[],start:s,end:e,clamped:true};
+  const i0=Math.round((s-b.start)/DAY_MS), i1=Math.round((e-b.start)/DAY_MS);
+  return {rows:h.rows.slice(i0,i1+1).map((r,i)=>({date:b.start+(i0+i)*DAY_MS,r})),
+    start:s,end:e,clamped:s!==start||e!==end};
+}
+function aggregateHist(rows){
+  const hours=rows.reduce((a,x)=>a+x.r[HIST.hours],0);
+  const wmean=k=>rows.reduce((a,x)=>a+x.r[k]*x.r[HIST.hours],0)/Math.max(hours,1);
+  const max=k=>Math.max(...rows.map(x=>x.r[k])), min=k=>Math.min(...rows.map(x=>x.r[k]));
+  const domCount={}; rows.forEach(x=>domCount[x.r[HIST.dominant]]=(domCount[x.r[HIST.dominant]]||0)+1);
+  const dominant=+Object.keys(domCount).sort((a,b)=>domCount[b]-domCount[a])[0];
+  return {days:rows.length,hours,aqiMean:wmean(HIST.aqiMean),aqiMax:max(HIST.aqiMax),
+    pm25:wmean(HIST.pm25),pm10:wmean(HIST.pm10),ozone:wmean(HIST.ozone),
+    no2:wmean(HIST.no2),so2:wmean(HIST.so2),co:wmean(HIST.co),dust:wmean(HIST.dust),
+    aod:wmean(HIST.aod),uvMax:max(HIST.uvMax),tempMean:wmean(HIST.tempMean),
+    tempMin:min(HIST.tempMin),tempMax:max(HIST.tempMax),humidity:wmean(HIST.humidity),
+    dew:wmean(HIST.dew),pressure:wmean(HIST.pressure),cloud:wmean(HIST.cloud),
+    windMean:wmean(HIST.windMean),windMax:max(HIST.windMax),gustMax:max(HIST.gustMax),
+    rain:rows.reduce((a,x)=>a+x.r[HIST.rain],0),
+    rainDays:rows.filter(x=>x.r[HIST.rain]>0).length,
+    radiation:wmean(HIST.radiation),dominant,
+    windDir:rows[rows.length-1].r[HIST.windDir]};
+}
+const compass = deg => ['bắc','đông bắc','đông','đông nam','nam','tây nam','tây','tây bắc'][Math.round(deg/45)%8];
+function historyAnswer(qRaw){
+  const q=qRaw.toLowerCase(), n=noAccent(qRaw);
+  const key=detectCity(n), name=DATA.cities[key].name;
+  const origin=parseYMD(DATA.cities[key].updated_at.slice(0,10));
+  const bounds=histBounds(key);
+  const period=parsePeriod(n,origin);
+  const futureMark=/du doan|du bao|ngay mai|\bmai\b|tuan toi|tuan sau|thang toi|thang sau|nam toi|nam sau|tuong lai|sap toi/.test(n);
+  const extreme=/nhat\b|cao nhat|thap nhat|nhieu nhat|it nhat|manh nhat/.test(n);
+  if(period && period.start>origin) return null; // mốc tương lai: xử lý ở nhánh dự đoán
+  if(!period && !(extreme && !futureMark)) return null;
+  const p=period||{start:bounds.start,end:bounds.end,label:'toàn bộ lịch sử dữ liệu',all:true};
+  const got=histRows(key,p.start,p.end);
+  if(!got.rows.length)
+    return `Dữ liệu quá khứ tôi có cho 5 thành phố từ ${fmtDate(bounds.start)} đến ${fmtDate(bounds.end)}. Mốc bạn hỏi (${p.label}) nằm ngoài khoảng này nên tôi không có số liệu để trả lời.`;
+  const clampNote=got.clamped&&!p.all?` (dữ liệu chỉ có từ ${fmtDate(got.start)} đến ${fmtDate(got.end)})`:'';
+  // So sánh cả 5 thành phố trong cùng kỳ quá khứ
+  if(/so sanh|thanh pho nao/.test(n) && !/ha noi|ho chi minh|da nang|hai phong|can tho/.test(n)){
+    const lines=CITY_ORDER.map(k=>{ const g=histRows(k,p.start,p.end);
+      const a=aggregateHist(g.rows);
+      return {name:DATA.cities[k].name,a}; }).sort((x,y)=>x.a.aqiMean-y.a.aqiMean)
+      .map(x=>`${x.name}: chỉ số trung bình ${num(x.a.aqiMean,0)}, cao nhất ${num(x.a.aqiMax,0)}, bụi mịn PM2.5 ${num(x.a.pm25)} µg/m³, mưa tổng ${num(x.a.rain)} mm, nhiệt độ trung bình ${num(x.a.tempMean)}°C`);
+    return `Trong ${p.label}${clampNote}, từ sạch tới bụi nhất: ${lines.join('; ')}.`;
+  }
+  // Ngày cực trị trong kỳ
+  if(extreme){
+    let metric,label,unit,dir=1,dec=0;
+    if(/sach nhat|trong nhat|it bui nhat/.test(n)){ metric=HIST.aqiMean; label='sạch nhất (chỉ số trung bình ngày thấp nhất)'; dir=-1; }
+    else if(/mua nhieu nhat|mua lon nhat/.test(n)){ metric=HIST.rain; label='mưa nhiều nhất'; unit='mm/ngày'; dec=1; }
+    else if(/nong nhat|nhiet do cao nhat/.test(n)){ metric=HIST.tempMax; label='nóng nhất'; unit='°C'; dec=1; }
+    else if(/lanh nhat|nhiet do thap nhat/.test(n)){ metric=HIST.tempMin; label='lạnh nhất'; unit='°C'; dec=1; }
+    else if(/gio manh nhat|gio lon nhat/.test(n)){ metric=HIST.gustMax; label='gió giật mạnh nhất'; unit='km/h'; dec=1; }
+    else if(/am nhat|do am cao nhat/.test(n)){ metric=HIST.humidity; label='ẩm nhất (độ ẩm trung bình ngày)'; unit='%'; }
+    else if(/pm2/.test(n)){ metric=HIST.pm25; label='bụi mịn PM2.5 trung bình ngày cao nhất'; unit='µg/m³'; dec=1; }
+    else if(/pm10/.test(n)){ metric=HIST.pm10; label='bụi PM10 trung bình ngày cao nhất'; unit='µg/m³'; dec=1; }
+    else if(/ozone|o3/.test(n)){ metric=HIST.ozone; label='khí ozone trung bình ngày cao nhất'; unit='µg/m³'; dec=1; }
+    else { metric=HIST.aqiMax; label='bụi nhất (chỉ số cao nhất trong ngày)'; }
+    const best=got.rows.reduce((a,x)=>dir>0?(x.r[metric]>a.r[metric]?x:a):(x.r[metric]<a.r[metric]?x:a));
+    const r=best.r;
+    return `Trong ${p.label}${clampNote}, ngày ${label} ở ${name} là ${fmtDate(best.date)}: ${num(r[metric],dec)}${unit?' '+unit:''}. Ngày đó chỉ số trung bình ${num(r[HIST.aqiMean],0)}, cao nhất ${num(r[HIST.aqiMax],0)} (${levelOf(r[HIST.aqiMax])[1].toLowerCase()}), bụi mịn PM2.5 ${num(r[HIST.pm25])} µg/m³, nhiệt độ ${num(r[HIST.tempMin])}–${num(r[HIST.tempMax])}°C, mưa ${num(r[HIST.rain])} mm.`;
+  }
+  const a=aggregateHist(got.rows);
+  const partial=a.days===1&&a.hours<24?` Ngày này chỉ có ${a.hours} giờ dữ liệu.`:'';
+  const head=`${name}, ${p.label}${clampNote}: `;
+  const parts=[];
+  const askRain=/mua/.test(n), askWind=/gió|toc do gio/.test(q)||/toc do gio/.test(n),
+    askTemp=/nhiet do|nong|lanh|bao nhieu do/.test(n), askHum=/do am|am uot|kho han/.test(n);
+  if(/pm2/.test(n)) parts.push(`bụi mịn PM2.5 trung bình ${num(a.pm25)} µg/m³`);
+  if(/pm10/.test(n)) parts.push(`bụi PM10 trung bình ${num(a.pm10)} µg/m³`);
+  if(/ozone|o3/.test(n)) parts.push(`khí ozone trung bình ${num(a.ozone)} µg/m³`);
+  if(/no2|nitrogen/.test(n)) parts.push(`khí NO2 trung bình ${num(a.no2)} µg/m³`);
+  if(/so2|sulphur|luu huynh/.test(n)) parts.push(`khí SO2 trung bình ${num(a.so2)} µg/m³`);
+  if(/\bco\b|carbon/.test(n)) parts.push(`khí CO trung bình ${num(a.co,0)} µg/m³`);
+  if(/aqi|chi so|chat luong khong khi|o nhiem|bui/.test(n)&&!parts.length)
+    parts.push(`chỉ số chất lượng không khí trung bình ${num(a.aqiMean,0)} (${levelOf(a.aqiMean)[1].toLowerCase()}), cao nhất ${num(a.aqiMax,0)}, chất chính thường là ${DOMINANT_NAMES[a.dominant]}`);
+  if(askRain) parts.push(`mưa tổng ${num(a.rain)} mm, có mưa ${a.rainDays}/${a.days} ngày`);
+  if(askWind) parts.push(`gió trung bình ${num(a.windMean)} km/h, mạnh nhất ${num(a.windMax)} km/h, giật tới ${num(a.gustMax)} km/h${a.days===1?`, hướng chủ yếu ${compass(a.windDir)}`:''}`);
+  if(askTemp) parts.push(`nhiệt độ trung bình ${num(a.tempMean)}°C, thấp nhất ${num(a.tempMin)}°C, cao nhất ${num(a.tempMax)}°C`);
+  if(askHum) parts.push(`độ ẩm trung bình ${num(a.humidity,0)}%, điểm sương ${num(a.dew)}°C`);
+  if(/\buv\b|tia cuc tim/.test(n)) parts.push(`chỉ số UV cao nhất ${num(a.uvMax)}`);
+  if(/ap suat/.test(n)) parts.push(`áp suất trung bình ${num(a.pressure,0)} hPa`);
+  if(/may/.test(n)) parts.push(`mây che phủ trung bình ${num(a.cloud,0)}%`);
+  if(/buc xa|troi nang|nang gat|nang nong/.test(n)) parts.push(`bức xạ mặt trời trung bình ${num(a.radiation,0)} W/m²`);
+  if(parts.length) return head+parts.join('; ')+'.'+partial;
+  // Hỏi chung: trả mọi dữ liệu chính của kỳ
+  return head+`chỉ số chất lượng không khí trung bình ${num(a.aqiMean,0)} (${levelOf(a.aqiMean)[1].toLowerCase()}), cao nhất ${num(a.aqiMax,0)}, chất chính thường là ${DOMINANT_NAMES[a.dominant]}; `+
+    `bụi mịn PM2.5 ${num(a.pm25)} µg/m³, bụi PM10 ${num(a.pm10)} µg/m³, khí ozone ${num(a.ozone)} µg/m³, NO2 ${num(a.no2)} µg/m³, SO2 ${num(a.so2)} µg/m³, CO ${num(a.co,0)} µg/m³; `+
+    `nhiệt độ trung bình ${num(a.tempMean)}°C (${num(a.tempMin)}–${num(a.tempMax)}°C), độ ẩm ${num(a.humidity,0)}%, gió trung bình ${num(a.windMean)} km/h (mạnh nhất ${num(a.windMax)} km/h, giật ${num(a.gustMax)} km/h), `+
+    `mưa tổng ${num(a.rain)} mm trong ${a.rainDays}/${a.days} ngày có mưa, áp suất ${num(a.pressure,0)} hPa, mây ${num(a.cloud,0)}%, UV cao nhất ${num(a.uvMax)}.`+partial;
+}
+function futureRefusal(qRaw){
+  const n=noAccent(qRaw);
+  const future=/du doan|du bao|ngay mai|\bmai\b|tuan toi|tuan sau|thang toi|thang sau|nam toi|nam sau|tuong lai|sap toi|\bse\b/.test(n);
+  if(!future) return null;
+  const aqActivity=/chay|tap the duc|ngoai troi|khau trang|ra duong|hen|tre em|nguoi gia|nhay cam|gio trong lanh|khung gio/.test(n);
+  const aqTopic=/chat luong khong khi|aqi|bui|pm2|pm10|ozone|o nhiem/.test(n);
+  const weatherTopic=/mua|nhiet do|thoi tiet|do am|nang|bao\b|ap thap/.test(n)||/gió/.test(qRaw.toLowerCase());
+  const otherTopic=/gia vang|vang|bong da|chung khoan|co phieu|bitcoin|so xo|ket qua|ti gia|gia xang|gia dau|diem thi|bau cu/.test(n);
+  if(otherTopic || weatherTopic && !aqActivity || !aqTopic && !aqActivity){
+    const topic=/gia vang|vang/.test(n)?'giá vàng':/bong da/.test(n)?'bóng đá':
+      weatherTopic?'thời tiết':'chủ đề đó';
+    return `Tôi chỉ hỗ trợ dự đoán chất lượng không khí trong 72 giờ tới, không dự đoán ${topic}. Bạn có thể hỏi ví dụ: “Ngày mai Hà Nội bụi thế nào?”, “Sáng mai chạy bộ được không?” hoặc tra quá khứ như “Tháng trước Hà Nội mưa bao nhiêu?”.`;
+  }
+  return null;
+}
+function botAnswer(qRaw){
+  const q=qRaw.toLowerCase(), n=noAccent(qRaw);
+  const key=detectCity(n), cityData=DATA.cities[key];
+  const f=cityData.forecast, peak24=peakOf(f.slice(0,24));
+  if(/quận|huyện|phường|nhà tôi|vị trí của tôi/.test(q))
+    return 'Tôi chỉ xem được mức chung cho cả thành phố, chưa xem được theo quận, huyện hay ngay trước nhà bạn.';
+  if(/thuốc|chẩn đoán|bệnh|đau|khó thở/.test(q))
+    return 'Tôi không khám bệnh hay kê thuốc được. Tôi chỉ nói trời sạch hay bụi và cách phòng tránh thường ngày; nếu bạn khó thở hay đau ngực, hãy liên hệ cơ sở y tế.';
+  if(/gia vang|bong da|chung khoan|co phieu|bitcoin|so xo|ti gia|gia xang|gia dau|diem thi|bau cu/.test(n) &&
+     !/chat luong khong khi|aqi|bui|pm2|pm10|ozone|mua|nhiet do|do am/.test(n))
+    return 'Tôi không có dữ liệu về chủ đề đó. Tôi chỉ hỗ trợ tra dữ liệu quá khứ chất lượng không khí và thời tiết ở 5 thành phố, và dự đoán chất lượng không khí trong 72 giờ tới. Ví dụ: “Tháng trước Hà Nội mưa bao nhiêu?” hoặc “Ngày mai Hà Nội bụi thế nào?”.';
+  const hist=historyAnswer(qRaw);
+  if(hist) return hist;
+  const refusal=futureRefusal(qRaw);
+  if(refusal) return refusal;
+  if(/tuan sau|thang sau|nam sau|tuan toi|thang toi|nam toi/.test(n) &&
+     /chat luong khong khi|aqi|bui|pm2|pm10|ozone|o nhiem/.test(n))
+    return `Tôi chỉ dự đoán chất lượng không khí trong 72 giờ tới, chưa dự đoán xa hơn được. Trong một ngày tới ở ${cityData.name}, lúc bụi nhất khoảng ${peak24.vn_aqi_q50} (${levelOf(peak24.vn_aqi_q50)[1].toLowerCase()}) vào ${fmtT(peak24.timestamp)}.`;
+  if(/du bao|du doan|ngay mai|\bmai\b|72 gio|3 ngay toi/.test(n) &&
+     /chat luong khong khi|aqi|bui|pm2|pm10|ozone|o nhiem/.test(n)){
+    const peak72=peakOf(f), best72=bestOf(f);
+    return `Dự đoán chất lượng không khí ở ${cityData.name}: lúc bụi nhất trong một ngày tới khoảng ${peak24.vn_aqi_q50} (${levelOf(peak24.vn_aqi_q50)[1].toLowerCase()}) vào ${fmtT(peak24.timestamp)}, chủ yếu do ${POLLUTANT_NAME[peak24.dominant_pollutant]}. Trong 72 giờ tới, chỉ số dao động khoảng ${best72.vn_aqi_q50}–${peak72.vn_aqi_q50}, cao nhất vào ${fmtT(peak72.timestamp)}.`;
+  }
+  if(/so sánh|thành phố nào/.test(q)){
+    const rows=CITY_ORDER.map(k=>({name:DATA.cities[k].name,now:DATA.cities[k].current.vn_aqi,
+      peak:peakOf(DATA.cities[k].forecast.slice(0,24)).vn_aqi_q50})).sort((a,b)=>a.now-b.now);
+    return 'Lúc này từ trong lành tới bụi nhất: '+rows.map(r=>`${r.name} ${r.now} (bụi nhất ngày tới ${r.peak})`).join('; ')+'. Xem thêm ở trang So sánh thành phố.';
+  }
+  if(/tốt nhất|khi nào|khung giờ/.test(q)){
+    const best=bestWindow(key,2);
+    return `Khoảng 2 giờ trong lành nhất ở ${cityData.name} bắt đầu ${fmtT(best.start)}, chỉ số trung bình khoảng ${Math.round(best.avg)} (${levelOf(best.avg)[1].toLowerCase()}).`;
+  }
+  if(/chạy|tập|thể dục|ngoài trời/.test(q)){
+    const morning=f.filter(d=>{const h=new Date(d.timestamp).getHours();return h>=5&&h<=9;}).slice(0,5);
+    const worst=morning.length?peakOf(morning):peak24;
+    const verdict=worst.vn_aqi_q50<=100?'Chạy được, nhưng chọn giờ trong lành nhất sẽ dễ chịu hơn.':worst.vn_aqi_q50<=150?'Nên chạy nhẹ hơn hoặc tập trong nhà, nhất là nếu bạn dễ khó thở.':'Giờ này không nên tập ngoài trời.';
+    return `${verdict} Trong khung 5–9 giờ sắp tới ở ${cityData.name}, lúc bụi nhất khoảng ${worst.vn_aqi_q50} (${levelOf(worst.vn_aqi_q50)[1].toLowerCase()}) vào ${fmtT(worst.timestamp)}.`;
+  }
+  if(/vì sao|tại sao|nguyên nhân/.test(q)){
+    const c=cityData.current;
+    return `Thứ đang cao nhất ở ${cityData.name} là ${POLLUTANT_NAME[c.dominant]||c.dominant}. Gió ${c.wind_speed_10m} km/h, độ ẩm ${c.relative_humidity_2m}%, mưa ${c.precipitation} mm. Trang “Vì sao vậy?” giải thích bằng hình và lời dễ hiểu.`;
+  }
+  if(/hen|trẻ|người già|nhạy cảm/.test(q))
+    return `Lúc bụi nhất trong một ngày tới ở ${cityData.name} khoảng ${peak24.vn_aqi_q50} (${levelOf(peak24.vn_aqi_q50)[1].toLowerCase()}) vào ${fmtT(peak24.timestamp)}. Với trẻ em, người lớn tuổi và người dễ khó thở: ${adviceFor(peak24.vn_aqi_q50,'sensitive').join(' ')}`;
+  if(/khẩu trang|mặc|ra đường/.test(q))
+    return `Lúc bụi nhất trong một ngày tới ở ${cityData.name} khoảng ${peak24.vn_aqi_q50} (${levelOf(peak24.vn_aqi_q50)[1].toLowerCase()}). ${adviceFor(peak24.vn_aqi_q50,'normal').join(' ')}`;
+  if(/tin cậy|chính xác|sai số/.test(q))
+    return 'Ngày mai dễ đoán hơn hai, ba ngày nữa. Hãy xem vùng mờ trên biểu đồ để biết trời có thể lệch tới đâu; phần số liệu chi tiết nằm ở trang Về ứng dụng.';
+  if(/aqi là gì|vn_aqi/.test(q))
+    return 'Đó là chỉ số chất lượng không khí của Việt Nam, thang 0–500. Số càng cao trời càng bẩn: tới 50 là tốt, 51–100 tạm ổn, 101–150 hơi kém, 151–200 xấu, trên 200 rất xấu.';
+  return `Tôi chỉ hỗ trợ tra dữ liệu quá khứ (chất lượng không khí và thời tiết ở 5 thành phố) và dự đoán chất lượng không khí trong 72 giờ tới. Ví dụ: “Tháng trước Hà Nội mưa và bụi thế nào?”, “Năm 2025 Đà Nẵng nóng nhất ngày nào?” hoặc “Ngày mai TP.HCM bụi thế nào?”.`;
+}
+function addMsg(text,who){
+  const div=document.createElement('div'); div.className='msg '+who; div.textContent=text;
+  const log=document.getElementById('chatlog'); log.appendChild(div); log.scrollTop=log.scrollHeight;
+}
+function ask(q){ addMsg(q,'user'); addMsg(botAnswer(q),'bot'); }
+function sendChat(){
+  const inp=document.getElementById('chatInput'); const q=inp.value.trim(); if(!q) return;
+  inp.value=''; ask(q);
+}
+renderAll(); setPage('overview');
+addMsg('Chào bạn. Hỏi tôi dữ liệu quá khứ mọi trường ở 5 thành phố, ví dụ tháng trước Hà Nội mưa và bụi thế nào, hoặc dự đoán chất lượng không khí như sáng mai chạy bộ được không.','bot');
+</script>
+</body>
+</html>
