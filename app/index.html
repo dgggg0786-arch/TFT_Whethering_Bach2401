@@ -286,7 +286,7 @@
         <div class="stat"><span class="muted">Thành phố</span><b>5</b><span class="muted">Hà Nội, TP.HCM, Đà Nẵng, Hải Phòng, Cần Thơ</span></div>
         <div class="stat"><span class="muted">Tầm dự báo</span><b>72 giờ</b><span class="muted">theo từng giờ, xem mốc 24/48/72 giờ</span></div>
         <div class="stat"><span class="muted">Dữ liệu học</span><b>128.180 dòng</b><span class="muted">25.636 giờ cho mỗi thành phố</span></div>
-        <div class="stat"><span class="muted">Mốc dự báo hiện tại</span><b>24/12/2026 23:00</b><span class="muted">cuối dữ liệu lịch sử, chưa thời gian thực</span></div>
+        <div class="stat"><span class="muted">Đồng bộ dự báo</span><b>Mỗi giờ</b><span class="muted">GitHub Actions kéo Open-Meteo mới, mốc thật hiện ở trang chính; mở offline dùng snapshot 24/12/2026</span></div>
       </div>
     </div>
 
@@ -462,7 +462,7 @@
       <h3>Giới hạn cần biết</h3>
       <ul>
         <li><b>MAPE 12% chưa đạt</b> là thiếu sót đã ghi nhận của bài toán; dự báo từng giờ ở mốc 24 giờ biến động mạnh, nhất là khi nồng độ có giờ gần 0.</li>
-        <li>Forecast hiện tính từ cuối dữ liệu lịch sử 2026-12-24 23:00, <b>chưa phải thời gian thực</b>.</li>
+        <li>Bản trên web đồng bộ mỗi giờ bằng GitHub Actions, mốc dữ liệu thật hiện ở trang chính; mở offline hoặc không tải được bản đồng bộ thì app dùng snapshot nhúng tính từ cuối dữ liệu lịch sử 2026-12-24 23:00.</li>
         <li>Chỉ đại diện <b>cấp thành phố</b>, không dự báo quận/huyện hay vị trí cá nhân.</li>
         <li>VN_AQI dự báo tính từ PM2.5/PM10/O3 nên là cận dưới của VN_AQI đủ 6 chất.</li>
         <li>Cảnh báo còn bỏ sót nhiều đợt xấu; khuyến nghị chỉ là phòng tránh chung, <b>không thay tư vấn y tế</b>.</li>
